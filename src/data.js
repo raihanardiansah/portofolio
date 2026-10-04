@@ -190,6 +190,57 @@ export const stack = {
 
 export const experiences = [
   {
+    "title": "Research Assistant",
+    "role": "AMIKOM University Yogyakarta",
+    "role_id": "Universitas AMIKOM Yogyakarta",
+    "role_zh": "日惹AMIKOM大学",
+    "role_ja": "アミコム大学ジョグジャカルタ校",
+    "role_ko": "아미콤 대학교 욕야카르타",
+    "location": "Yogyakarta, Indonesia",
+    "logo": "https://pbs.twimg.com/profile_images/1411925480911953927/HtzC6UuZ_400x400.jpg",
+    "period": "2026 — Present",
+    "description": "Research assistant on a lightweight deep learning project that applies EfficientNet-Lite to detect poultry diseases early from smartphone photos, helping smallholder farmers identify flock health problems without laboratory access.",
+    "description_id": "Asisten penelitian pada proyek deep learning ringan yang menerapkan EfficientNet-Lite untuk mendeteksi penyakit unggas secara dini dari foto smartphone, membantu peternak rakyat mengenali masalah kesehatan ternak tanpa akses laboratorium.",
+    "description_zh": "轻量级深度学习项目研究助理，应用 EfficientNet-Lite 通过智能手机拍摄的照片实现家禽疾病早期检测，帮助小农户在无实验室条件下识别禽群健康问题。",
+    "description_ja": "軽量ディープラーニングを用いた研究プロジェクトのリサーチアシスタント。EfficientNet-Lite を応用し、スマートフォンで撮影した写真から家禽の疾病を早期検出することで、小規模養鶏農家が検査機関に頼らず鶏群の健康異常を把握できるようにする。",
+    "description_ko": "경량 딥러닝 연구 프로젝트의 연구 조교로, EfficientNet-Lite를 적용해 스마트폰 사진으로 가금류 질병을 조기에 탐지하여 소규모 농가가 검사 기관 없이 가축 건강 이상을 파악할 수 있도록 돕습니다.",
+    "points": [
+      "Developing lightweight EfficientNet-Lite image classification models for early poultry disease detection",
+      "Optimizing models for on-device inference so diagnosis runs on mid-range smartphones with limited connectivity",
+      "Supporting dataset collection, preprocessing, and evaluation of model performance across disease classes",
+      "Collaborating with the research team to align the model with the practical needs of smallholder farmers"
+    ],
+    "points_id": [
+      "Mengembangkan model klasifikasi citra EfficientNet-Lite yang ringan untuk deteksi dini penyakit unggas",
+      "Mengoptimalkan model agar berjalan langsung di perangkat (on-device) sehingga diagnosis dapat dilakukan pada smartphone kelas menengah dengan koneksi terbatas",
+      "Mendukung pengumpulan dataset, prapemrosesan, dan evaluasi performa model pada setiap kelas penyakit",
+      "Berkolaborasi dengan tim peneliti untuk menyelaraskan model dengan kebutuhan praktis peternak rakyat"
+    ],
+    "points_zh": [
+      "开发轻量级 EfficientNet-Lite 图像分类模型，用于家禽疾病早期检测",
+      "优化模型以支持端侧推理，使诊断可在中端智能手机和有限网络条件下运行",
+      "协助数据集采集、预处理以及各疾病类别的模型性能评估",
+      "与研究团队协作，使模型贴合小农户的实际需求"
+    ],
+    "points_ja": [
+      "家禽疾病の早期検出に向けた軽量な EfficientNet-Lite 画像分類モデルを開発",
+      "端末上での推論（オンデバイス）に向けてモデルを最適化し、中価格帯のスマートフォンや限られた通信環境でも診断できるようにする",
+      "データセットの収集・前処理、および疾病クラスごとのモデル性能評価を支援",
+      "研究チームと連携し、モデルを小規模農家の実情に合わせて調整"
+    ],
+    "points_ko": [
+      "가금류 질병 조기 탐지를 위한 경량 EfficientNet-Lite 이미지 분류 모델 개발",
+      "중급형 스마트폰과 제한된 네트워크에서도 진단이 가능하도록 온디바이스 추론에 맞춰 모델 최적화",
+      "데이터셋 수집과 전처리, 질병 클래스별 모델 성능 평가 지원",
+      "연구팀과 협력하여 모델을 소규모 농가의 실제 여건에 맞게 조정"
+    ],
+    "tags": [
+      "Deep Learning",
+      "Computer Vision",
+      "Edge AI"
+    ]
+  },
+  {
     "title": "Freelance Web Developer",
     "role": "Self-employed",
     "role_id": "Pekerja Lepas",
@@ -685,22 +736,22 @@ export const certificates = [
   },
   {
     "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThDs8DOyzQ8Z1wUK523o9R-b9F4IIeHTvc2W_e_XPjA6HtCVYXzmOKv2gW&s=10",
-    "title": "GEMASI 2025 Competition — UI/UX, 2nd Place",
-    "title_id": "Lomba GEMASI 2025 — UI/UX, Juara 2",
-    "title_zh": "GEMASI 2025竞赛 — UI/UX，第二名",
-    "title_ja": "GEMASI 2025コンペティション — UI/UX、第2位",
-    "title_ko": "GEMASI 2025 대회 — UI/UX, 2위",
+    "title": "GEMASI 2025 — UI/UX, 2nd Place",
+    "title_id": "GEMASI 2025 — UI/UX, Juara 2",
+    "title_zh": "GEMASI 2025 — UI/UX，第二名",
+    "title_ja": "GEMASI 2025 — UI/UX、第2位",
+    "title_ko": "GEMASI 2025 — UI/UX, 2위",
     "issuer": "GEMASI",
     "date": "2025",
     "credentialUrl": ""
   },
   {
     "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThDs8DOyzQ8Z1wUK523o9R-b9F4IIeHTvc2W_e_XPjA6HtCVYXzmOKv2gW&s=10",
-    "title": "GEMASI 2026 Competition — Business & Digital Fintech, 3rd Place",
-    "title_id": "Lomba GEMASI 2026 — Bisnis & Digital Fintech, Juara 3",
-    "title_zh": "GEMASI 2026竞赛 — 商业与数字金融科技，第三名",
-    "title_ja": "GEMASI 2026コンペティション — ビジネス＆デジタルフィンテック、第3位",
-    "title_ko": "GEMASI 2026 대회 — 비즈니스 및 디지털 핀테크, 3위",
+    "title": "GEMASI 2026 — Business & Digital Fintech, 3rd Place",
+    "title_id": "GEMASI 2026 — Bisnis & Digital Fintech, Juara 3",
+    "title_zh": "GEMASI 2026 — 商业与数字金融科技，第三名",
+    "title_ja": "GEMASI 2026 — ビジネス＆デジタルフィンテック、第3位",
+    "title_ko": "GEMASI 2026 — 비즈니스 및 디지털 핀테크, 3위",
     "issuer": "GEMASI",
     "date": "2026",
     "credentialUrl": ""

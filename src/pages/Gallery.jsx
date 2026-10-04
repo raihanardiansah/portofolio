@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { usePortfolioData, useLanguage, getLoc } from '../store';
 
@@ -41,7 +41,38 @@ export default function Gallery() {
 
   const openLightbox = (index) => setLightboxIndex(index);
   const closeLightbox = () => setLightboxIndex(null);
-  
+
+  // FIX #4: lightbox shows a spinner while the full-size image decodes,
+  // and neighbours are preloaded so prev/next feels instant.
+  const [lightboxLoaded, setLightboxLoaded] = useState(false);
+  const [lightboxError, setLightboxError] = useState(false);
+
+  const currentImage = lightboxIndex !== null ? filteredImages[lightboxIndex] : null;
+  const nextImageSrc = lightboxIndex !== null ? filteredImages[lightboxIndex + 1]?.src : null;
+  const prevImageSrc = lightboxIndex !== null ? filteredImages[lightboxIndex - 1]?.src : null;
+  const lightboxImgRef = useRef(null);
+
+  useEffect(() => {
+    setLightboxLoaded(false);
+    setLightboxError(false);
+    // A cached image can fire `load` before this effect runs; reading
+    // `complete` keeps the spinner from getting stuck in that case.
+    const img = lightboxImgRef.current;
+    if (!img || !img.complete) return;
+    setLightboxLoaded(true);
+    if (img.naturalWidth === 0) setLightboxError(true);
+  }, [currentImage]);
+
+  useEffect(() => {
+    [nextImageSrc, prevImageSrc].forEach(src => {
+      if (!src) return;
+      const preload = new Image();
+      preload.src = src;
+    });
+  }, [nextImageSrc, prevImageSrc]);
+
+  const sentinelRef = useRef(null);
+
   const nextImage = useCallback(() => {
     setLightboxIndex(prev => (prev === null ? null : (prev + 1) % filteredImages.length));
   }, [filteredImages.length]);
@@ -86,13 +117,17 @@ export default function Gallery() {
 
   useEffect(() => {
     if (visibleCount >= filteredImages.length) return;
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
     const observer = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        setVisibleCount(prev => Math.min(prev + 6, filteredImages.length));
-      }
-    }, { threshold: 0.1 });
-    const sentinel = document.getElementById('scroll-sentinel');
-    if (sentinel) observer.observe(sentinel);
+      if (!entries[0].isIntersecting) return;
+      // FIX #6: disconnect right away so one intersection loads exactly one
+      // batch, instead of re-firing on every re-observe and flooding the
+      // connection with large images.
+      observer.disconnect();
+      setVisibleCount(prev => Math.min(prev + 6, filteredImages.length));
+    }, { rootMargin: '400px 0px', threshold: 0 });
+    observer.observe(sentinel);
     return () => observer.disconnect();
   }, [visibleCount, filteredImages.length]);
 
@@ -146,11 +181,15 @@ export default function Gallery() {
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') openLightbox(i); }}
                   className="rounded-xl overflow-hidden border border-zinc-200/80 dark:border-zinc-700/50 relative group cursor-pointer bg-zinc-100 dark:bg-zinc-800 break-inside-avoid"
                 >
-                  <img 
-                    src={img.src} 
+                  {/* FIX #5: first row is above the fold — load it eagerly at
+                      high priority; everything below stays lazy. */}
+                  <img
+                    src={img.src}
                     alt={img.alt || img.caption}
                     className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
-                    loading="lazy"
+                    loading={i < 3 ? 'eager' : 'lazy'}
+                    fetchPriority={i < 3 ? 'high' : 'auto'}
+                    decoding="async"
                     onError={e => {
                       e.currentTarget.style.display = 'none';
                       e.currentTarget.nextElementSibling.style.display = 'flex';
@@ -173,7 +212,7 @@ export default function Gallery() {
               ))}
             </div>
             {visibleCount < filteredImages.length && (
-              <div id="scroll-sentinel" className="h-10 mt-4 flex items-center justify-center">
+              <div ref={sentinelRef} id="scroll-sentinel" className="h-10 mt-4 flex items-center justify-center">
                 <div className="w-5 h-5 border-2 border-zinc-300 dark:border-zinc-600 border-t-zinc-800 dark:border-t-zinc-200 rounded-full animate-spin"></div>
               </div>
             )}
@@ -208,23 +247,33 @@ export default function Gallery() {
           </button>
           
           <div className="max-w-[90vw] max-h-[90vh] flex flex-col items-center" onClick={e => e.stopPropagation()}>
-            <img 
-              key={filteredImages[lightboxIndex].src}
-              src={filteredImages[lightboxIndex].src} 
-              alt={filteredImages[lightboxIndex].alt || filteredImages[lightboxIndex].caption}
-              className="max-h-[80vh] max-w-full rounded-xl object-contain shadow-2xl"
-              onError={(e) => {
-                 e.currentTarget.style.display = 'none';
-                 e.currentTarget.nextElementSibling.style.display = 'flex';
-              }}
-            />
-             <div className="hidden h-[60vh] w-[80vw] max-w-3xl bg-gradient-to-br from-zinc-800 to-zinc-900 rounded-xl items-center justify-center flex-col gap-4 text-center p-8">
-                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" className="text-zinc-600"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                 <span className="text-sm font-mono text-zinc-400">{getLoc(lang, 'Image unavailable', 'Gambar tidak tersedia', '图片不可用', '画像を利用できません', '이미지를 사용할 수 없습니다')}</span>
-             </div>
+            {lightboxError ? (
+              <div className="h-[60vh] w-[80vw] max-w-3xl bg-gradient-to-br from-zinc-800 to-zinc-900 rounded-xl flex items-center justify-center flex-col gap-4 text-center p-8">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" className="text-zinc-600"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                <span className="text-sm font-mono text-zinc-400">{getLoc(lang, 'Image unavailable', 'Gambar tidak tersedia', '图片不可用', '画像を利用できません', '이미지를 사용할 수 없습니다')}</span>
+              </div>
+            ) : (
+              <div className="relative min-h-[200px] flex items-center justify-center">
+                {!lightboxLoaded && (
+                  <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                    <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+                  </div>
+                )}
+                <img
+                  key={currentImage.src}
+                  ref={lightboxImgRef}
+                  src={currentImage.src}
+                  alt={currentImage.alt || currentImage.caption}
+                  className={`max-h-[80vh] max-w-full rounded-xl object-contain shadow-2xl transition-opacity duration-200 ${lightboxLoaded ? 'opacity-100' : 'opacity-0'}`}
+                  decoding="async"
+                  onLoad={() => setLightboxLoaded(true)}
+                  onError={() => { setLightboxLoaded(true); setLightboxError(true); }}
+                />
+              </div>
+            )}
             <div className="mt-4 text-center">
-              <p className="text-white text-lg font-semibold">{filteredImages[lightboxIndex].caption}</p>
-              <p className="text-zinc-400 text-sm font-mono">{lightboxIndex + 1} / {filteredImages.length} — {filteredImages[lightboxIndex].project}</p>
+              <p className="text-white text-lg font-semibold">{currentImage.caption}</p>
+              <p className="text-zinc-400 text-sm font-mono">{lightboxIndex + 1} / {filteredImages.length} — {currentImage.project}</p>
             </div>
           </div>
           
