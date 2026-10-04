@@ -197,7 +197,7 @@ export const experiences = [
     "role_ja": "アミコム大学ジョグジャカルタ校",
     "role_ko": "아미콤 대학교 욕야카르타",
     "location": "Yogyakarta, Indonesia",
-    "logo": "https://pbs.twimg.com/profile_images/1411925480911953927/HtzC6UuZ_400x400.jpg",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXzAOh5RU1VRgDxIzxvrpAIqy3Mp6xMfGqD9TyrvQBot_HiZkWVG9MoZ8&s=30",
     "period": "2026 — Present",
     "description": "Research assistant on a lightweight deep learning project that applies EfficientNet-Lite to detect poultry diseases early from smartphone photos, helping smallholder farmers identify flock health problems without laboratory access.",
     "description_id": "Asisten penelitian pada proyek deep learning ringan yang menerapkan EfficientNet-Lite untuk mendeteksi penyakit unggas secara dini dari foto smartphone, membantu peternak rakyat mengenali masalah kesehatan ternak tanpa akses laboratorium.",
