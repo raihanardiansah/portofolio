@@ -1,6 +1,23 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { createPortal } from 'react-dom';
 import { usePortfolioData, useLanguage, getLoc } from '../store';
+import SiteLayout from '../components/SiteLayout';
+import { thumbOf, ratioOf, thumbSize } from '../imageMeta';
+import useScrollReveal from '../useScrollReveal';
+
+// Column count follows the breakpoint, so columns are built in JS instead of CSS `columns`.
+// CSS columns re-balance every time items are appended, which makes already-loaded images jump between columns.
+function useColumnCount() {
+  const query = '(min-width: 768px)';
+  const [count, setCount] = useState(() => (window.matchMedia(query).matches ? 3 : 2));
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const onChange = () => setCount(mq.matches ? 3 : 2);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return count;
+}
 
 export default function Gallery() {
   const data = usePortfolioData();
@@ -8,42 +25,53 @@ export default function Gallery() {
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const lang = useLanguage();
 
-  // FIX #25: Dynamic title from profile name
   useEffect(() => {
     document.title = `Gallery | ${data.profile.name || 'Portfolio'}`;
   }, [data.profile.name]);
 
-  const projectsWithGallery = (data.projects || []).filter(p => p.gallery && p.gallery.length > 0);
-  const standaloneGallery = data.gallery || [];
+  const projectsWithGallery = useMemo(
+    () => (data.projects || []).filter((p) => p.gallery && p.gallery.length > 0),
+    [data.projects]
+  );
+  const standaloneGallery = useMemo(() => data.gallery || [], [data.gallery]);
 
-  const allImagesUnshuffled = useMemo(() => [
-    ...projectsWithGallery.flatMap(p => 
-      p.gallery.map(src => ({ src, caption: p.title, project: p.title }))
-    ),
-    ...standaloneGallery.map(g => ({ src: g.src, caption: g.caption, alt: g.alt, project: 'Standalone' }))
-  ], [data.projects, data.gallery]);
+  const allImages = useMemo(
+    () => [
+      ...projectsWithGallery.flatMap((p) =>
+        p.gallery.map((src) => ({ src, caption: p.title, project: p.title }))
+      ),
+      ...standaloneGallery.map((g) => ({
+        src: g.src,
+        caption: g.caption,
+        alt: g.alt,
+        project: 'Standalone',
+      })),
+    ],
+    [projectsWithGallery, standaloneGallery]
+  );
 
-  const allImagesShuffled = useMemo(() => {
-    const images = [...allImagesUnshuffled];
-    // Fisher-Yates shuffle
-    for (let i = images.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [images[i], images[j]] = [images[j], images[i]];
-    }
-    return images;
-  }, [allImagesUnshuffled]);
+  const categories = useMemo(
+    () => [
+      'All',
+      ...projectsWithGallery.map((p) => p.title),
+      ...(standaloneGallery.length > 0 ? ['Standalone'] : []),
+    ],
+    [projectsWithGallery, standaloneGallery]
+  );
 
-  const categories = ['All', ...projectsWithGallery.map(p => p.title), ...(standaloneGallery.length > 0 ? ['Standalone'] : [])];
+  // Stable identity: lightbox effects must not re-fire on unrelated re-renders.
+  const filteredImages = useMemo(
+    () => (filter === 'All' ? allImages : allImages.filter((img) => img.project === filter)),
+    [allImages, filter]
+  );
 
-  const filteredImages = filter === 'All' 
-    ? allImagesShuffled 
-    : allImagesUnshuffled.filter(img => img.project === filter);
+  const columnCount = useColumnCount();
+  const pageRef = useRef(null);
+  useScrollReveal(pageRef);
 
   const openLightbox = (index) => setLightboxIndex(index);
   const closeLightbox = () => setLightboxIndex(null);
 
-  // FIX #4: lightbox shows a spinner while the full-size image decodes,
-  // and neighbours are preloaded so prev/next feels instant.
   const [lightboxLoaded, setLightboxLoaded] = useState(false);
   const [lightboxError, setLightboxError] = useState(false);
 
@@ -55,8 +83,6 @@ export default function Gallery() {
   useEffect(() => {
     setLightboxLoaded(false);
     setLightboxError(false);
-    // A cached image can fire `load` before this effect runs; reading
-    // `complete` keeps the spinner from getting stuck in that case.
     const img = lightboxImgRef.current;
     if (!img || !img.complete) return;
     setLightboxLoaded(true);
@@ -64,7 +90,7 @@ export default function Gallery() {
   }, [currentImage]);
 
   useEffect(() => {
-    [nextImageSrc, prevImageSrc].forEach(src => {
+    [nextImageSrc, prevImageSrc].forEach((src) => {
       if (!src) return;
       const preload = new Image();
       preload.src = src;
@@ -74,146 +100,185 @@ export default function Gallery() {
   const sentinelRef = useRef(null);
 
   const nextImage = useCallback(() => {
-    setLightboxIndex(prev => (prev === null ? null : (prev + 1) % filteredImages.length));
+    setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % filteredImages.length));
   }, [filteredImages.length]);
 
   const prevImage = useCallback(() => {
-    setLightboxIndex(prev => (prev === null ? null : (prev - 1 + filteredImages.length) % filteredImages.length));
+    setLightboxIndex((prev) =>
+      prev === null ? null : (prev - 1 + filteredImages.length) % filteredImages.length
+    );
   }, [filteredImages.length]);
 
-  // Clamp or reset lightboxIndex if filteredImages shrinks
   useEffect(() => {
-    setLightboxIndex(prev => {
+    setLightboxIndex((prev) => {
       if (prev === null) return null;
       if (filteredImages.length === 0) return null;
       return prev >= filteredImages.length ? filteredImages.length - 1 : prev;
     });
   }, [filteredImages.length]);
 
+  // Lock body scroll & handle keyboard controls while lightbox is open
   useEffect(() => {
+    if (lightboxIndex === null) {
+      document.body.style.overflow = '';
+      return;
+    }
+    document.body.style.overflow = 'hidden';
     const handleKeyDown = (e) => {
-      if (lightboxIndex === null) return;
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowRight') nextImage();
       if (e.key === 'ArrowLeft') prevImage();
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [lightboxIndex, nextImage, prevImage]);
 
-  const [visibleCount, setVisibleCount] = useState(9);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(12);
+
+  // Place each image into the currently shortest column. Placement of earlier items never depends on
+  // later ones, so appending more images on scroll does not move anything that is already on screen.
+  const columns = useMemo(() => {
+    const cols = Array.from({ length: columnCount }, () => ({ height: 0, items: [] }));
+    filteredImages.slice(0, visibleCount).forEach((img, index) => {
+      const ratio = ratioOf(img.src) ?? 0.625;
+      let target = cols[0];
+      for (const c of cols) if (c.height < target.height) target = c;
+      target.items.push({ img, index });
+      target.height += ratio + 0.14; // 0.14 approximates the caption row
+    });
+    return cols.map((c) => c.items);
+  }, [filteredImages, visibleCount, columnCount]);
 
   const handleFilterChange = (cat) => {
     if (cat === filter) return;
-    setIsAnimating(true);
-    setTimeout(() => {
-      setFilter(cat);
-      setLightboxIndex(null);
-      setVisibleCount(9);
-      setIsAnimating(false);
-    }, 200);
+    setFilter(cat);
+    setLightboxIndex(null);
+    setVisibleCount(12);
   };
 
   useEffect(() => {
     if (visibleCount >= filteredImages.length) return;
     const sentinel = sentinelRef.current;
     if (!sentinel) return;
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries[0].isIntersecting) return;
-      // FIX #6: disconnect right away so one intersection loads exactly one
-      // batch, instead of re-firing on every re-observe and flooding the
-      // connection with large images.
-      observer.disconnect();
-      setVisibleCount(prev => Math.min(prev + 6, filteredImages.length));
-    }, { rootMargin: '400px 0px', threshold: 0 });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        setVisibleCount((prev) => Math.min(prev + 6, filteredImages.length));
+      },
+      { rootMargin: '400px 0px', threshold: 0 }
+    );
     observer.observe(sentinel);
     return () => observer.disconnect();
   }, [visibleCount, filteredImages.length]);
 
   return (
-    <main className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <div className="max-w-[1024px] mx-auto px-5 py-8 sm:py-14">
-        <Link to="/" className="inline-block text-xs font-mono text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors mb-10 no-underline">
-          {getLoc(lang, '← Back', '← Kembali', '← 返回', '← 戻る', '← 뒤로가기')}
-        </Link>
-        <header className="mb-10">
-          <h1 className="text-4xl font-mono font-bold text-zinc-900 dark:text-white">{getLoc(lang, 'Gallery.', 'Galeri.', '画廊.', 'ギャラリー.', '갤러리.')}</h1>
-          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400 font-mono">
-            {getLoc(lang, 'Visuals from my projects and environment.', 'Gambar-gambar dari proyek dan lingkungan saya.', '来自我的项目和环境的图像。', 'プロジェクトや環境のビジュアル。', '프로젝트와 환경의 시각 자료입니다.')}
+    <SiteLayout>
+      <div ref={pageRef} className="pt-12 sm:pt-16">
+        <header className="mb-10 max-w-[640px]">
+          <p className="text-xs font-mono uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500 mb-2">
+            {filteredImages.length} {getLoc(lang, 'images', 'gambar', '张图像', '枚の画像', '개의 이미지')}
+          </p>
+          <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-zinc-900 dark:text-zinc-100">
+            {getLoc(lang, 'Gallery', 'Galeri', '画廊', 'ギャラリー', '갤러리')}
+          </h1>
+          <p className="mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            {getLoc(
+              lang,
+              'Screens, workflows, and visual artifacts across shipped web and mobile software.',
+              'Kumpulan tampilan layar dan alur antarmuka dari aplikasi web maupun mobile yang telah dibangun.',
+              '已交付 Web 与移动应用的界面截图与交互流程归档。',
+              '開発した Web およびモバイルソフトウェアの画面アーカイブ。',
+              '구축한 웹 및 모바일 애플리케이션의 화면 및 워크플로우 아카이브입니다.'
+            )}
           </p>
         </header>
 
-        <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-4 mb-6">
-          <span className="text-xs font-mono text-zinc-500">{filteredImages.length} {getLoc(lang, 'images', 'gambar', '张图片', '枚の画像', '개의 이미지')}</span>
-        </div>
-
-        <div className="flex overflow-x-auto gap-2 pb-2 mb-6 scrollbar-hide">
-          {categories.map(cat => (
-            <button
-              key={cat}
-              onClick={() => handleFilterChange(cat)}
-              className={`whitespace-nowrap px-3 py-1 rounded-full text-xs font-mono border transition-colors cursor-pointer ${
-                filter === cat 
-                  ? 'bg-black dark:bg-white text-white dark:text-black border-black dark:border-white' 
-                  : 'border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 hover:border-black dark:hover:border-white'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* Clean Hairline Filter Row */}
+        <div className="flex overflow-x-auto gap-5 border-b border-zinc-200/80 dark:border-zinc-800 pb-3 mb-8 scrollbar-hide">
+          {categories.map((cat) => {
+            const active = filter === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => handleFilterChange(cat)}
+                className={`whitespace-nowrap text-xs font-mono pb-1 transition-colors cursor-pointer bg-transparent border-0 ${
+                  active
+                    ? 'text-zinc-900 dark:text-zinc-100 font-medium underline underline-offset-[14px] decoration-2'
+                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
+                }`}
+              >
+                {cat === 'All'
+                  ? getLoc(lang, 'All', 'Semua', '全部', 'すべて', '전체')
+                  : cat === 'Standalone'
+                    ? getLoc(lang, 'Other', 'Lainnya', '其他', 'その他', '기타')
+                    : cat}
+              </button>
+            );
+          })}
         </div>
 
         {filteredImages.length === 0 ? (
-           <div className="text-center py-20 text-zinc-500 dark:text-zinc-400 font-mono text-sm">
-             {getLoc(lang, 'No images found.', 'Tidak ada gambar yang ditemukan.', '未找到图片。', '画像が見つかりません。', '이미지를 찾을 수 없습니다.')}
-           </div>
+          <div className="py-16 text-zinc-500 dark:text-zinc-400 font-mono text-xs">
+            {getLoc(lang, 'No images available.', 'Belum ada gambar.', '暂无图片。', '画像がありません。', '이미지가 없습니다.')}
+          </div>
         ) : (
-          <div className={`transition-opacity duration-200 ${isAnimating ? 'opacity-0' : 'opacity-100'}`}>
-            <div className="columns-2 md:columns-3 gap-3 sm:gap-4 space-y-3 sm:space-y-4">
-              {filteredImages.slice(0, visibleCount).map((img, i) => (
-                <div 
-                  key={`${img.src}-${i}`} 
-                  onClick={() => openLightbox(i)}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`View ${img.caption} image ${i + 1}`}
-                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') openLightbox(i); }}
-                  className="rounded-xl overflow-hidden border border-zinc-200/80 dark:border-zinc-700/50 relative group cursor-pointer bg-zinc-100 dark:bg-zinc-800 break-inside-avoid"
-                >
-                  {/* FIX #5: first row is above the fold — load it eagerly at
-                      high priority; everything below stays lazy. */}
-                  <img
-                    src={img.src}
-                    alt={img.alt || img.caption}
-                    className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
-                    loading={i < 3 ? 'eager' : 'lazy'}
-                    fetchPriority={i < 3 ? 'high' : 'auto'}
-                    decoding="async"
-                    onError={e => {
-                      e.currentTarget.style.display = 'none';
-                      e.currentTarget.nextElementSibling.style.display = 'flex';
-                    }}
-                  />
-                  <div className="hidden absolute inset-0 bg-gradient-to-br from-zinc-200 to-zinc-300 dark:from-zinc-700 dark:to-zinc-800 items-center justify-center p-4 text-center">
-                      <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">{img.project}</span>
-                  </div>
-                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
-                    <div>
-                      <p className="text-white text-sm font-semibold">{img.caption}</p>
-                      <p className="text-zinc-300 text-xs font-mono">
-                        {img.project === 'Standalone' 
-                          ? getLoc(lang, 'Standalone', 'Mandiri', '独立', 'スタンドアロン', '독립')
-                          : getLoc(lang, 'Project', 'Proyek', '项目', 'プロジェクト', '프로젝트')}
-                      </p>
-                    </div>
-                  </div>
+          <div key={filter}>
+            <div className="flex gap-4 items-start">
+              {columns.map((col, colIdx) => (
+                <div key={colIdx} className="flex-1 min-w-0 flex flex-col gap-4">
+                  {col.map(({ img, index }) => {
+                    const size = thumbSize(img.src);
+                    const eager = index < 3;
+                    return (
+                      <figure
+                        key={`${img.src}-${index}`}
+                        onClick={() => openLightbox(index)}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`View ${img.caption} image ${index + 1}`}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') openLightbox(index);
+                        }}
+                        className="m-0 cursor-pointer group reveal-item"
+                        style={{ '--d': `${(index % 6) * 35}ms` }}
+                      >
+                        <div className="rounded-lg overflow-hidden border border-zinc-200/80 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 transition-colors group-hover:border-zinc-400 dark:group-hover:border-zinc-600">
+                          <img
+                            src={thumbOf(img.src)}
+                            {...size}
+                            alt={img.alt || img.caption}
+                            className="w-full h-auto block saturate-[0.9] group-hover:saturate-100 transition-[filter] duration-300"
+                            loading={eager ? 'eager' : 'lazy'}
+                            fetchPriority={eager ? 'high' : 'auto'}
+                            decoding="async"
+                            onError={(e) => {
+                              // Thumbnail missing: fall back to the original once.
+                              if (e.currentTarget.src.endsWith(img.src)) return;
+                              e.currentTarget.src = img.src;
+                            }}
+                          />
+                        </div>
+                        <figcaption className="mt-1.5 flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+                          <span className="truncate">{img.caption}</span>
+                          <span className="text-zinc-400 dark:text-zinc-600 shrink-0">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                        </figcaption>
+                      </figure>
+                    );
+                  })}
                 </div>
               ))}
             </div>
+
             {visibleCount < filteredImages.length && (
-              <div ref={sentinelRef} id="scroll-sentinel" className="h-10 mt-4 flex items-center justify-center">
-                <div className="w-5 h-5 border-2 border-zinc-300 dark:border-zinc-600 border-t-zinc-800 dark:border-t-zinc-200 rounded-full animate-spin"></div>
+              <div ref={sentinelRef} className="h-10 mt-6 flex items-center justify-center">
+                <div className="w-4 h-4 border border-zinc-300 dark:border-zinc-700 border-t-zinc-800 dark:border-t-zinc-200 rounded-full animate-spin" />
               </div>
             )}
           </div>
@@ -221,42 +286,52 @@ export default function Gallery() {
       </div>
 
       {/* Lightbox */}
-      {lightboxIndex !== null && filteredImages[lightboxIndex] && (
-        <div 
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center"
+      {lightboxIndex !== null && currentImage && createPortal(
+        <div
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-xs flex items-center justify-center"
           onClick={closeLightbox}
           role="dialog"
           aria-modal="true"
           aria-label="Image lightbox"
         >
-          {/* FIX #28: aria-label on lightbox close/prev/next buttons */}
-          <button 
-            className="absolute top-4 right-4 text-white p-2 hover:bg-white/10 rounded-full transition-colors cursor-pointer"
+          <button
+            type="button"
+            className="absolute top-4 right-4 text-white p-2 hover:bg-white/10 rounded-full transition-colors cursor-pointer bg-transparent border-0"
             onClick={closeLightbox}
             aria-label="Close lightbox"
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
           </button>
-          
-          <button 
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-white p-3 hover:bg-white/10 rounded-full transition-colors cursor-pointer"
-            onClick={(e) => { e.stopPropagation(); prevImage(); }}
+
+          <button
+            type="button"
+            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 text-white p-2.5 hover:bg-white/10 rounded-full transition-colors cursor-pointer bg-transparent border-0"
+            onClick={(e) => {
+              e.stopPropagation();
+              prevImage();
+            }}
             aria-label="Previous image"
           >
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
           </button>
-          
-          <div className="max-w-[90vw] max-h-[90vh] flex flex-col items-center" onClick={e => e.stopPropagation()}>
+
+          <div className="max-w-[90vw] max-h-[90vh] flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
             {lightboxError ? (
-              <div className="h-[60vh] w-[80vw] max-w-3xl bg-gradient-to-br from-zinc-800 to-zinc-900 rounded-xl flex items-center justify-center flex-col gap-4 text-center p-8">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" className="text-zinc-600"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                <span className="text-sm font-mono text-zinc-400">{getLoc(lang, 'Image unavailable', 'Gambar tidak tersedia', '图片不可用', '画像を利用できません', '이미지를 사용할 수 없습니다')}</span>
+              <div className="h-[50vh] w-[75vw] max-w-2xl bg-zinc-900 border border-zinc-800 rounded-lg flex items-center justify-center p-8">
+                <span className="text-xs font-mono text-zinc-400">
+                  {getLoc(lang, 'Image unavailable', 'Gambar tidak tersedia', '图片不可用', '画像を読み込めません', '이미지를 불러올 수 없습니다')}
+                </span>
               </div>
             ) : (
-              <div className="relative min-h-[200px] flex items-center justify-center">
+              <div className="relative min-h-[180px] flex items-center justify-center">
                 {!lightboxLoaded && (
                   <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-                    <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+                    <div className="w-6 h-6 border border-white/25 border-t-white rounded-full animate-spin" />
                   </div>
                 )}
                 <img
@@ -264,28 +339,39 @@ export default function Gallery() {
                   ref={lightboxImgRef}
                   src={currentImage.src}
                   alt={currentImage.alt || currentImage.caption}
-                  className={`max-h-[80vh] max-w-full rounded-xl object-contain shadow-2xl transition-opacity duration-200 ${lightboxLoaded ? 'opacity-100' : 'opacity-0'}`}
+                  className={`max-h-[80vh] max-w-full rounded-lg object-contain shadow-2xl transition-opacity duration-150 ${
+                    lightboxLoaded ? 'opacity-100' : 'opacity-0'
+                  }`}
                   decoding="async"
                   onLoad={() => setLightboxLoaded(true)}
-                  onError={() => { setLightboxLoaded(true); setLightboxError(true); }}
+                  onError={() => {
+                    setLightboxLoaded(true);
+                    setLightboxError(true);
+                  }}
                 />
               </div>
             )}
-            <div className="mt-4 text-center">
-              <p className="text-white text-lg font-semibold">{currentImage.caption}</p>
-              <p className="text-zinc-400 text-sm font-mono">{lightboxIndex + 1} / {filteredImages.length} — {currentImage.project}</p>
-            </div>
+            <p className="mt-3 text-zinc-400 text-xs font-mono">
+              {currentImage.caption} · {lightboxIndex + 1} / {filteredImages.length}
+            </p>
           </div>
-          
-          <button 
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-white p-3 hover:bg-white/10 rounded-full transition-colors cursor-pointer"
-            onClick={(e) => { e.stopPropagation(); nextImage(); }}
+
+          <button
+            type="button"
+            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 text-white p-2.5 hover:bg-white/10 rounded-full transition-colors cursor-pointer bg-transparent border-0"
+            onClick={(e) => {
+              e.stopPropagation();
+              nextImage();
+            }}
             aria-label="Next image"
           >
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
           </button>
-        </div>
+        </div>,
+        document.body
       )}
-    </main>
+    </SiteLayout>
   );
 }
