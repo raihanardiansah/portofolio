@@ -6,6 +6,7 @@ import DOMPurify from 'dompurify';
 import { Helmet } from 'react-helmet-async';
 import hljs from 'highlight.js';
 import 'highlight.js/styles/atom-one-dark.css';
+import SiteLayout from '../components/SiteLayout';
 
 export default function BlogDetail() {
   const { slug } = useParams();
@@ -14,13 +15,14 @@ export default function BlogDetail() {
   const lang = useLanguage();
   const [copied, setCopied] = useState(false);
 
-  const blog = (data.blogs || []).find(item => item.slug === slug && !item.draft);
+  const blog = (data.blogs || []).find((item) => item.slug === slug && !item.draft);
 
   const handleShare = async () => {
     const url = window.location.href;
     if (navigator.share) {
-      try { await navigator.share({ title: blog.title, url }); }
-      catch (err) { /* user canceled */ }
+      try {
+        await navigator.share({ title: blog.title, url });
+      } catch { /* user canceled */ }
     } else {
       navigator.clipboard.writeText(url);
       setCopied(true);
@@ -29,17 +31,17 @@ export default function BlogDetail() {
   };
 
   useEffect(() => {
-    if (!blog) { navigate('/blog', { replace: true }); return; }
+    if (!blog) {
+      navigate('/blog', { replace: true });
+    }
   }, [blog, navigate]);
 
-  if (!blog) return null;
+  const safeContent = blog
+    ? DOMPurify.sanitize(
+        getLoc(lang, blog.content, blog.content_id, blog.content_zh, blog.content_ja, blog.content_ko) || ''
+      )
+    : '';
 
-  // FIX #6: Sanitize HTML content before rendering to prevent XSS
-  const safeContent = DOMPurify.sanitize(
-    getLoc(lang, blog.content, blog.content_id, blog.content_zh, blog.content_ja, blog.content_ko) || ''
-  );
-  
-  // Syntax Highlighting
   useEffect(() => {
     if (safeContent) {
       document.querySelectorAll('pre').forEach((block) => {
@@ -48,13 +50,19 @@ export default function BlogDetail() {
     }
   }, [safeContent]);
 
-  const title = `${getLoc(lang, blog.title, blog.title_id, blog.title_zh, blog.title_ja, blog.title_ko)} | ${data.profile.name || 'Portfolio'}`;
+  if (!blog) return null;
+
+  const localizedTitle = getLoc(lang, blog.title, blog.title_id, blog.title_zh, blog.title_ja, blog.title_ko) || blog.title;
+  const title = `${localizedTitle} | ${data.profile.name || 'Portfolio'}`;
   const excerpt = getLoc(lang, blog.excerpt, blog.excerpt_id, blog.excerpt_zh, blog.excerpt_ja, blog.excerpt_ko);
   const url = typeof window !== 'undefined' ? window.location.href : '';
   const ogImage = blog.coverImage || '/og-image.svg';
 
+  const dateLocale =
+    lang === 'zh' ? 'zh-CN' : lang === 'ja' ? 'ja-JP' : lang === 'ko' ? 'ko-KR' : lang === 'id' ? 'id-ID' : 'en-GB';
+
   return (
-    <main className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+    <SiteLayout>
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={excerpt} />
@@ -66,59 +74,61 @@ export default function BlogDetail() {
         <meta name="twitter:description" content={excerpt} />
         <meta name="twitter:image" content={ogImage} />
       </Helmet>
-      <div className="max-w-[768px] mx-auto px-5 py-8 sm:py-14">
-        <Link to="/blog" className="inline-block text-xs font-mono text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors mb-10 no-underline">
-          {getLoc(lang, '← Back to blog', '← Kembali ke blog', '← 返回博客', '← ブログに戻る', '← 블로그로 돌아가기')}
+
+      <div className="pt-10 sm:pt-14 max-w-[680px]">
+        <Link
+          to="/blog"
+          className="inline-block text-xs font-mono text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors mb-8 no-underline"
+        >
+          ← {getLoc(lang, 'All posts', 'Semua artikel', '全部文章', 'すべての記事', '전체 글')}
         </Link>
-        
+
         {blog.coverImage && (
-          <img 
-            src={blog.coverImage} 
-            alt={blog.title} 
-            className="w-full h-48 sm:h-80 object-cover rounded-xl sm:rounded-2xl mb-8 border border-zinc-200/80 dark:border-zinc-700/50" 
+          <img
+            src={blog.coverImage}
+            alt={localizedTitle}
+            className="w-full h-48 sm:h-72 object-cover rounded-lg mb-8 border border-zinc-200/80 dark:border-zinc-800"
           />
         )}
 
-        <header className="mb-12">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white leading-tight mb-4">
-            {getLoc(lang, blog.title, blog.title_id, blog.title_zh, blog.title_ja, blog.title_ko)}
+        <header className="mb-10 pb-6 border-b border-zinc-200/80 dark:border-zinc-800">
+          <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-zinc-900 dark:text-zinc-100 leading-tight mb-4">
+            {localizedTitle}
           </h1>
-          <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-zinc-500">
-            <time dateTime={blog.date}>{new Date(blog.date).toLocaleDateString(lang === 'zh' ? 'zh-CN' : lang === 'ja' ? 'ja-JP' : lang === 'ko' ? 'ko-KR' : lang === 'id' ? 'id-ID' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+          <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+            <time dateTime={blog.date} className="tabular-nums">
+              {new Date(blog.date).toLocaleDateString(dateLocale, {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+              })}
+            </time>
             {blog.tags && blog.tags.length > 0 && (
               <>
                 <span>·</span>
-                <span>{blog.tags.join(', ')}</span>
+                <span>{blog.tags.join(' · ')}</span>
               </>
             )}
             <span>·</span>
-            <button 
+            <button
+              type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
-              title="Share this post"
-              aria-label="Share this blog post"
+              className="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer bg-transparent border-0 p-0 text-xs font-mono text-zinc-500 dark:text-zinc-400"
+              aria-label="Share this post"
             >
-              <Share2 size={14} />
-              {copied ? getLoc(lang, 'Copied!', 'Tersalin!', '已复制!', 'コピーしました!', '복사됨!') : getLoc(lang, 'Share', 'Bagikan', '分享', '共有する', '공유하기')}
+              <Share2 size={12} />
+              {copied
+                ? getLoc(lang, 'Copied', 'Tersalin', '已复制', 'コピー完了', '복사됨')
+                : getLoc(lang, 'Share', 'Bagikan', '分享', '共有', '공유')}
             </button>
           </div>
         </header>
 
-        {/* FIX #6: safeContent is DOMPurify sanitized */}
-        <article 
-          className="prose prose-zinc dark:prose-invert prose-sm sm:prose-base max-w-none text-zinc-700 dark:text-zinc-300 break-words"
+        <article
+          className="prose prose-zinc dark:prose-invert prose-sm sm:prose-base max-w-none text-zinc-700 dark:text-zinc-300 leading-7 break-words prose-headings:font-serif prose-headings:font-normal prose-headings:tracking-tight"
           dangerouslySetInnerHTML={{ __html: safeContent }}
         />
-
-        <div className="mt-20 pt-8 border-t border-zinc-200 dark:border-zinc-800 flex justify-between items-center">
-          <Link to="/blog" className="text-sm font-mono text-zinc-500 hover:text-black dark:hover:text-white transition-colors">
-            {getLoc(lang, '← All posts', '← Semua tulisan', '← 所有文章', '← すべての記事', '← 모든 게시물')}
-          </Link>
-          <Link to="/" className="text-sm font-mono text-zinc-500 hover:text-black dark:hover:text-white transition-colors">
-            {getLoc(lang, 'Home →', 'Beranda →', '首页 →', 'ホーム →', '홈 →')}
-          </Link>
-        </div>
       </div>
-    </main>
+    </SiteLayout>
   );
 }

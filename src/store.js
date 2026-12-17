@@ -14,7 +14,7 @@ import {
 // ── Storage keys ──────────────────────────────────────────────────
 export const ADMIN_PASSWORD_KEY = 'portfolio_admin_pass';
 export const DEFAULT_PASSWORD = 'admin123';
-const DATA_STORAGE_KEY = 'portfolio_data_v15';
+const DATA_STORAGE_KEY = 'portfolio_data_v16';
 
 // ── Default data ──────────────────────────────────────────────────
 export const defaultData = {
@@ -188,7 +188,43 @@ export function getLanguage() {
 
 export function setLanguage(lang) {
   localStorage.setItem('portfolio_lang', lang);
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = lang;
+  }
   window.dispatchEvent(new Event('portfolio-lang-changed'));
+}
+
+// ── Theme (Dark / Light) ──────────────────────────────────────────
+export function getDarkTheme() {
+  if (typeof window === 'undefined') return false;
+  const saved = localStorage.getItem('theme');
+  if (saved) return saved === 'dark';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+export function setDarkTheme(isDark) {
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  document.documentElement.classList.toggle('dark', isDark);
+  window.dispatchEvent(new Event('portfolio-theme-changed'));
+}
+
+export function useDarkMode() {
+  const [dark, setDark] = useState(() => {
+    const initial = getDarkTheme();
+    if (typeof document !== 'undefined') {
+      document.documentElement.classList.toggle('dark', initial);
+    }
+    return initial;
+  });
+
+  useEffect(() => {
+    const handler = () => setDark(getDarkTheme());
+    window.addEventListener('portfolio-theme-changed', handler);
+    return () => window.removeEventListener('portfolio-theme-changed', handler);
+  }, []);
+
+  const toggle = () => setDarkTheme(!dark);
+  return [dark, toggle];
 }
 
 // ── Custom Hooks ──────────────────────────────────────────────────
@@ -203,7 +239,13 @@ export function usePortfolioData() {
 }
 
 export function useLanguage() {
-  const [lang, setLang] = useState(getLanguage);
+  const [lang, setLang] = useState(() => {
+    const initial = getLanguage();
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = initial;
+    }
+    return initial;
+  });
 
   useEffect(() => {
     const handler = () => setLang(getLanguage());

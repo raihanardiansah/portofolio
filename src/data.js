@@ -13,20 +13,25 @@ export const defaultProfile = {
   "whatsapp": "+62 815-1587-4233",
   "availableForWork": true,
   "bio": [
-    "I am an Information Systems undergraduate with experience as a Web Developer and Laboratory Assistant. I build web applications spanning responsive interface development, backend and database integration, and deployment. I am experienced in translating user needs into practical digital solutions and have a strong interest in software development, databases, and web technologies."
+    "Information Systems student at AMIKOM University Yogyakarta. Builds full-stack web apps with Next.js and Laravel, Android point-of-sale software with Kotlin, and practical data tools. Previously assisted Data Structures and Programming labs for regular and international classes across three semesters."
   ],
   "bio_id": [
-    "Saya merupakan mahasiswa S1 Sistem Informasi dengan pengalaman sebagai Web Developer dan Laboratory Assistant. Saya membangun aplikasi web yang mencakup pengembangan antarmuka responsif, integrasi backend dan database, hingga deployment. Saya terbiasa menerjemahkan kebutuhan pengguna menjadi solusi digital yang praktis serta memiliki ketertarikan pada pengembangan perangkat lunak, database, dan teknologi web."
+    "Mahasiswa Sistem Informasi Universitas AMIKOM Yogyakarta. Membangun aplikasi web dengan Next.js dan Laravel, sistem kasir Android dengan Kotlin, serta perangkat olah data. Pernah menjadi asisten praktikum Struktur Data dan Pemrograman di kelas reguler dan internasional selama tiga semester."
   ],
   "bio_zh": [
-    "我是信息系统专业本科生，拥有 Web 开发人员和实验室助教的经验。我构建的 Web 应用涵盖响应式界面开发、后端与数据库集成直至部署。我善于将用户需求转化为实用的数字解决方案，并对软件开发、数据库和 Web 技术充满兴趣。"
+    "日惹 AMIKOM 大学信息系统专业本科生。使用 Next.js 和 Laravel 构建全栈 Web 应用，使用 Kotlin 开发 Android 收银软件，并制作实用数据工具。曾连续三个学期担任普通班与国际班的数据结构及编程实验助教。"
   ],
   "bio_ja": [
-    "私は情報システム専攻の学部生で、Web開発者および実習アシスタントとしての経験があります。レスポンシブなインターフェース開発、バックエンドとデータベースの統合、デプロイまでをカバーするWebアプリケーションを構築しています。ユーザーのニーズを実用的なデジタルソリューションに落とし込むことに慣れており、ソフトウェア開発、データベース、Web技術に強い関心を持っています。"
+    "アミコム大学ジョグジャカルタ校の情報システム専攻生です。Next.js と Laravel による Web アプリ、Kotlin による Android POS ソフトウェア、実用的なデータツールを開発しています。3学期にわたり通常・国際クラスでデータ構造とプログラミングの実習を補助しました。"
   ],
   "bio_ko": [
-    "저는 정보시스템 학부생으로 웹 개발자 및 실습 조교 경험이 있습니다. 반응형 인터페이스 개발, 백엔드 및 데이터베이스 통합, 배포까지 아우르는 웹 애플리케이션을 구축합니다. 사용자 요구를 실용적인 디지털 솔루션으로 전환하는 데 익숙하며, 소프트웨어 개발, 데이터베이스, 웹 기술에 강한 관심을 가지고 있습니다."
+    "아미콤 대학교 욕야카르타 정보시스템 학부생입니다. Next.js와 Laravel로 웹 애플리케이션을, Kotlin으로 Android POS 소프트웨어를 개발하고 실용적인 데이터 도구를 만듭니다. 3학기 동안 정규반과 국제반에서 자료구조 및 프로그래밍 실습 조교로 활동했습니다."
   ],
+  "currentFocus": "Building an EfficientNet-Lite model for offline poultry disease detection on mid-range smartphones with AMIKOM University Yogyakarta.",
+  "currentFocus_id": "Mengembangkan model EfficientNet-Lite untuk deteksi dini penyakit unggas secara offline di smartphone kelas menengah bersama tim riset Universitas AMIKOM Yogyakarta.",
+  "currentFocus_zh": "与日惹 AMIKOM 大学研究团队合作，开发适用于中端智能手机离线识别家禽疾病的 EfficientNet-Lite 模型。",
+  "currentFocus_ja": "アミコム大学ジョグジャカルタ校の研究チームと、中価格帯のスマートフォンでオフライン動作する EfficientNet-Lite 家禽疾病検出モデルを開発中。",
+  "currentFocus_ko": "아미콤 대학교 욕야카르타 연구팀과 함께 중급 스마트폰에서 오프라인으로 작동하는 EfficientNet-Lite 가금류 질병 탐지 모델을 개발하고 있습니다.",
   "cvUrl": ""
 };
 
@@ -35,27 +40,18 @@ export const greetings = [
   "Hello",
   "こんにちは",
   "안녕하세요",
-  "你好",
-  "مرحبًا"
+  "你好"
 ];
 
 export const stack = {
   "Frontend": [
     {
-      "name": "HTML",
-      "icon": "html5"
-    },
-    {
-      "name": "CSS",
-      "icon": "css"
+      "name": "TypeScript",
+      "icon": "typescript"
     },
     {
       "name": "JavaScript",
       "icon": "javascript"
-    },
-    {
-      "name": "TypeScript",
-      "icon": "typescript"
     },
     {
       "name": "React",
@@ -68,50 +64,34 @@ export const stack = {
     {
       "name": "Tailwind CSS",
       "icon": "tailwindcss"
-    },
-    {
-      "name": "Vite",
-      "icon": "vite"
     }
   ],
   "Mobile": [
     {
-      "name": "Android",
-      "icon": "android"
-    },
-    {
       "name": "Kotlin",
       "icon": "kotlin"
+    },
+    {
+      "name": "Android",
+      "icon": "android"
     }
   ],
   "Backend & Database": [
-    {
-      "name": "Node.js",
-      "icon": "nodedotjs"
-    },
-    {
-      "name": "Python",
-      "icon": "python"
-    },
     {
       "name": "Laravel",
       "icon": "laravel"
     },
     {
-      "name": "CodeIgniter",
-      "icon": "codeigniter"
-    },
-    {
-      "name": "PHP",
-      "icon": "php"
-    },
-    {
-      "name": "MySQL",
-      "icon": "mysql"
+      "name": "Node.js",
+      "icon": "nodedotjs"
     },
     {
       "name": "PostgreSQL",
       "icon": "postgresql"
+    },
+    {
+      "name": "MySQL",
+      "icon": "mysql"
     },
     {
       "name": "Supabase",
@@ -120,12 +100,12 @@ export const stack = {
   ],
   "Data Science & AI": [
     {
-      "name": "Pandas",
-      "icon": "pandas"
+      "name": "Python",
+      "icon": "python"
     },
     {
-      "name": "Jupyter",
-      "icon": "jupyter"
+      "name": "Pandas",
+      "icon": "pandas"
     },
     {
       "name": "Streamlit",
@@ -134,32 +114,12 @@ export const stack = {
     {
       "name": "Hugging Face",
       "icon": "huggingface"
-    },
-    {
-      "name": "Google Colab",
-      "icon": "googlecolab"
     }
   ],
   "Tools & Workflow": [
     {
-      "name": "Agile / Scrum",
-      "icon": "jira"
-    },
-    {
       "name": "Git",
       "icon": "git"
-    },
-    {
-      "name": "GitHub",
-      "icon": "github"
-    },
-    {
-      "name": "NPM",
-      "icon": "npm"
-    },
-    {
-      "name": "Figma",
-      "icon": "figma"
     },
     {
       "name": "Docker",
@@ -170,20 +130,8 @@ export const stack = {
       "icon": "linux"
     },
     {
-      "name": "Postman",
-      "icon": "postman"
-    },
-    {
-      "name": "Vercel",
-      "icon": "vercel"
-    },
-    {
-      "name": "Trello",
-      "icon": "trello"
-    },
-    {
-      "name": "Draw.io",
-      "icon": "diagramsdotnet"
+      "name": "Figma",
+      "icon": "figma"
     }
   ]
 };
@@ -191,149 +139,165 @@ export const stack = {
 export const experiences = [
   {
     "title": "Research Assistant",
+    "title_id": "Asisten Penelitian",
+    "title_zh": "研究助理",
+    "title_ja": "リサーチアシスタント",
+    "title_ko": "연구 조교",
     "role": "AMIKOM University Yogyakarta",
     "role_id": "Universitas AMIKOM Yogyakarta",
-    "role_zh": "日惹AMIKOM大学",
+    "role_zh": "日惹 AMIKOM 大学",
     "role_ja": "アミコム大学ジョグジャカルタ校",
     "role_ko": "아미콤 대학교 욕야카르타",
     "location": "Yogyakarta, Indonesia",
     "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXzAOh5RU1VRgDxIzxvrpAIqy3Mp6xMfGqD9TyrvQBot_HiZkWVG9MoZ8&s=30",
-    "period": "2026 — Present",
-    "description": "Research assistant on a lightweight deep learning project that applies EfficientNet-Lite to detect poultry diseases early from smartphone photos, helping smallholder farmers identify flock health problems without laboratory access.",
-    "description_id": "Asisten penelitian pada proyek deep learning ringan yang menerapkan EfficientNet-Lite untuk mendeteksi penyakit unggas secara dini dari foto smartphone, membantu peternak rakyat mengenali masalah kesehatan ternak tanpa akses laboratorium.",
-    "description_zh": "轻量级深度学习项目研究助理，应用 EfficientNet-Lite 通过智能手机拍摄的照片实现家禽疾病早期检测，帮助小农户在无实验室条件下识别禽群健康问题。",
-    "description_ja": "軽量ディープラーニングを用いた研究プロジェクトのリサーチアシスタント。EfficientNet-Lite を応用し、スマートフォンで撮影した写真から家禽の疾病を早期検出することで、小規模養鶏農家が検査機関に頼らず鶏群の健康異常を把握できるようにする。",
-    "description_ko": "경량 딥러닝 연구 프로젝트의 연구 조교로, EfficientNet-Lite를 적용해 스마트폰 사진으로 가금류 질병을 조기에 탐지하여 소규모 농가가 검사 기관 없이 가축 건강 이상을 파악할 수 있도록 돕습니다.",
+    "period": "2026 - Present",
+    "description": "Research assistant on a lightweight deep learning project applying EfficientNet-Lite to detect poultry diseases early from smartphone photos, enabling smallholder farmers to screen flock health without laboratory access.",
+    "description_id": "Asisten penelitian pada pengembangan model deep learning ringan berbasis EfficientNet-Lite untuk deteksi dini penyakit unggas dari foto smartphone, membantu peternak rakyat memeriksa kesehatan ternak tanpa bergantung pada akses laboratorium.",
+    "description_zh": "轻量级深度学习项目研究助理，应用 EfficientNet-Lite 通过智能手机照片实现家禽疾病早期检测，帮助小农户在无实验室条件下筛查禽群健康问题。",
+    "description_ja": "軽量ディープラーニング研究プロジェクトのリサーチアシスタント。EfficientNet-Lite を用いてスマートフォン写真から家禽疾病を早期検出し、小規模養鶏農家が検査機関に頼らず健康異常を判別できる仕組みを構築しています。",
+    "description_ko": "경량 딥러닝 연구 프로젝트의 연구 조교로, EfficientNet-Lite를 적용해 스마트폰 사진으로 가금류 질병을 조기에 탐지하여 소규모 농가가 검사 기관 없이 가축 건강을 점검할 수 있도록 지원합니다.",
     "points": [
-      "Developing lightweight EfficientNet-Lite image classification models for early poultry disease detection",
-      "Optimizing models for on-device inference so diagnosis runs on mid-range smartphones with limited connectivity",
-      "Supporting dataset collection, preprocessing, and evaluation of model performance across disease classes",
-      "Collaborating with the research team to align the model with the practical needs of smallholder farmers"
+      "Training and evaluating lightweight EfficientNet-Lite image classification models across poultry disease classes",
+      "Optimizing model inference for on-device execution on mid-range Android smartphones with offline capability",
+      "Handling field dataset curation, image preprocessing, augmentation, and class-level precision/recall benchmarking",
+      "Working with the faculty research team to match diagnostic workflows with practical smallholder farm conditions"
     ],
     "points_id": [
-      "Mengembangkan model klasifikasi citra EfficientNet-Lite yang ringan untuk deteksi dini penyakit unggas",
-      "Mengoptimalkan model agar berjalan langsung di perangkat (on-device) sehingga diagnosis dapat dilakukan pada smartphone kelas menengah dengan koneksi terbatas",
-      "Mendukung pengumpulan dataset, prapemrosesan, dan evaluasi performa model pada setiap kelas penyakit",
-      "Berkolaborasi dengan tim peneliti untuk menyelaraskan model dengan kebutuhan praktis peternak rakyat"
+      "Melatih dan mengevaluasi model klasifikasi citra ringan berbasis EfficientNet-Lite pada berbagai kelas penyakit unggas",
+      "Mengoptimalkan inferensi model agar berjalan langsung di perangkat (on-device) pada smartphone kelas menengah tanpa koneksi internet stabil",
+      "Menangani kurasi dataset lapangan, prapemrosesan citra, augmentasi, serta pengukuran akurasi per kelas penyakit",
+      "Berkolaborasi dengan tim peneliti dosen untuk menyesuaikan alur diagnosis dengan kondisi nyata peternak rakyat"
     ],
     "points_zh": [
-      "开发轻量级 EfficientNet-Lite 图像分类模型，用于家禽疾病早期检测",
-      "优化模型以支持端侧推理，使诊断可在中端智能手机和有限网络条件下运行",
-      "协助数据集采集、预处理以及各疾病类别的模型性能评估",
-      "与研究团队协作，使模型贴合小农户的实际需求"
+      "针对多种家禽疾病类别训练并评估轻量级 EfficientNet-Lite 图像分类模型",
+      "优化端侧推理性能，使模型可在中端智能手机上离线运行",
+      "负责实地数据集整理、图像预处理、数据增强及各类别准确率评估",
+      "与教研团队协作，使诊断流程贴合小农户的实际养殖场景"
     ],
     "points_ja": [
-      "家禽疾病の早期検出に向けた軽量な EfficientNet-Lite 画像分類モデルを開発",
-      "端末上での推論（オンデバイス）に向けてモデルを最適化し、中価格帯のスマートフォンや限られた通信環境でも診断できるようにする",
-      "データセットの収集・前処理、および疾病クラスごとのモデル性能評価を支援",
-      "研究チームと連携し、モデルを小規模農家の実情に合わせて調整"
+      "複数の家禽疾病クラスに対する軽量 EfficientNet-Lite 画像分類モデルの学習と評価を実施",
+      "中価格帯のスマートフォンでもオフライン推論できるようオンデバイス実行性能を最適化",
+      "現地データセットの整理、画像前処理、データ拡張、クラス別精度検証を担当",
+      "研究チームと連携し、小規模農家の現場運用に即した診断フローを設計"
     ],
     "points_ko": [
-      "가금류 질병 조기 탐지를 위한 경량 EfficientNet-Lite 이미지 분류 모델 개발",
-      "중급형 스마트폰과 제한된 네트워크에서도 진단이 가능하도록 온디바이스 추론에 맞춰 모델 최적화",
-      "데이터셋 수집과 전처리, 질병 클래스별 모델 성능 평가 지원",
-      "연구팀과 협력하여 모델을 소규모 농가의 실제 여건에 맞게 조정"
+      "다양한 가금류 질병 클래스에 대한 경량 EfficientNet-Lite 이미지 분류 모델 학습 및 평가",
+      "중급 스마트폰에서 오프라인 실행이 가능하도록 온디바이스 추론 성능 최적화",
+      "현장 데이터셋 정제, 이미지 전처리, 데이터 증강 및 클래스별 성능 검증 수행",
+      "연구팀과 협력하여 소규모 농가의 실제 환경에 맞는 진단 워크플로우 설계"
     ],
     "tags": [
-      "Deep Learning",
+      "EfficientNet-Lite",
       "Computer Vision",
-      "Edge AI"
+      "On-Device ML"
     ]
   },
   {
     "title": "Freelance Web Developer",
-    "role": "Self-employed",
-    "role_id": "Pekerja Lepas",
-    "role_zh": "自由职业者",
-    "role_ja": "フリーランス",
-    "role_ko": "프리랜서",
+    "title_id": "Freelance Web Developer",
+    "title_zh": "自由职业 Web 开发者",
+    "title_ja": "フリーランス Web 開発者",
+    "title_ko": "프리랜서 웹 개발자",
+    "role": "Independent",
+    "role_id": "Mandiri",
+    "role_zh": "独立开发者",
+    "role_ja": "個人事業",
+    "role_ko": "독립 개발자",
     "location": "Remote",
     "logo": "",
-    "period": "2024 — Present",
-    "description": "Turning client requirements into responsive websites and web applications, from frontend implementation and backend/database integration through deployment.",
-    "description_id": "Menerjemahkan kebutuhan klien menjadi website dan aplikasi web responsif, mulai dari implementasi frontend dan integrasi backend/database hingga deployment.",
-    "description_zh": "将客户需求转化为响应式网站和Web应用，涵盖前端实现、后端与数据库集成以及部署准备。",
-    "description_ja": "クライアントの要件をレスポンシブなWebサイトやWebアプリに落とし込み、フロントエンドの実装からバックエンド・データベース連携、デプロイ準備まで対応します。",
-    "description_ko": "고객 요구사항을 반응형 웹사이트와 웹 애플리케이션으로 구현하며, 프런트엔드 개발부터 백엔드·데이터베이스 연동과 배포 준비까지 담당합니다.",
+    "period": "2024 - Present",
+    "description": "Delivering custom web applications for local organizations, communities, and small businesses, covering database schema design, backend APIs, responsive interfaces, and production hosting.",
+    "description_id": "Membangun aplikasi web kustom untuk organisasi komunitas dan pelaku usaha, mencakup perancangan skema database, integrasi API backend, antarmuka responsif, hingga perilisan ke server produksi.",
+    "description_zh": "为本地社区组织与小型企业交付定制 Web 应用，涵盖数据库结构设计、后端 API 集成、响应式界面实现与生产环境部署。",
+    "description_ja": "地域コミュニティや小規模事業者向けにカスタム Web アプリを開発。データベース設計、バックエンド API 連携、レスポンシブ UI 実装、本番環境へのデプロイまで一貫して担当しています。",
+    "description_ko": "지역 커뮤니티 및 소규모 비즈니스를 위한 맞춤형 웹 애플리케이션을 구축하며, 데이터베이스 스키마 설계, 백엔드 API 연동, 반응형 UI 구현 및 프로덕션 배포를 전담합니다.",
     "points": [
-      "Building responsive website interfaces for desktop and mobile",
-      "Integrating frontend features with backend services and databases, then preparing applications for deployment",
-      "Collaborating with stakeholders to translate requirements into technical solutions"
+      "Built community management, digital attendance, and event RSVP platforms used in real events and local organizations",
+      "Designed relational schemas in PostgreSQL/MySQL and connected frontend views with Laravel, Next.js, and Supabase",
+      "Managed domain setup, environment configuration, and deployment pipelines on Vercel and Linux hosting"
     ],
     "points_id": [
-      "Membangun antarmuka website responsif untuk desktop dan perangkat mobile",
-      "Mengintegrasikan fitur frontend dengan layanan backend dan database, lalu menyiapkan aplikasi untuk deployment",
-      "Berkolaborasi dengan stakeholder untuk menerjemahkan kebutuhan menjadi solusi teknis"
+      "Membangun sistem manajemen data anggota komunitas, presensi digital, serta platform reservasi acara yang digunakan langsung oleh pengguna",
+      "Merancang skema database relasional di PostgreSQL/MySQL dan menghubungkannya dengan antarmuka Next.js, Laravel, serta Supabase",
+      "Mengelola konfigurasi domain, environment server, dan perilisan produksi di Vercel maupun hosting berbasis Linux"
     ],
     "points_zh": [
-      "构建适配桌面和移动设备的响应式网站界面",
-      "将前端功能与后端服务及数据库集成，并完成应用部署准备",
-      "与相关方沟通需求，并将其转化为具体的技术方案"
+      "开发实际投入使用的社区成员管理、数字签到与活动预约平台",
+      "设计 PostgreSQL/MySQL 关系型数据库结构，并与 Next.js、Laravel 及 Supabase 前端视图集成",
+      "负责域名解析、环境配置以及在 Vercel 和 Linux 主机上的上线维护"
     ],
     "points_ja": [
-      "デスクトップとモバイルに対応したレスポンシブなWebインターフェースを構築",
-      "フロントエンド機能をバックエンドサービスやデータベースと連携し、デプロイに向けて準備",
-      "関係者と要件を整理し、具体的な技術ソリューションに落とし込む"
+      "コミュニティ会員管理、デジタル出席記録、イベント RSVP プラットフォームを構築し実運用へ導入",
+      "PostgreSQL / MySQL のリレーショナル設計を行い、Next.js・Laravel・Supabase と統合",
+      "ドメイン設定、環境変数管理、Vercel および Linux サーバーへの本番デプロイを運用"
     ],
     "points_ko": [
-      "데스크톱과 모바일에 맞는 반응형 웹 인터페이스 구축",
-      "프론트엔드 기능을 백엔드 서비스 및 데이터베이스와 연동하고 배포 준비",
-      "이해관계자와 협력하여 요구 사항을 기술 솔루션으로 변환"
+      "실제 행사와 조직에서 사용되는 커뮤니티 회원 관리, 디지털 출석 및 이벤트 RSVP 플랫폼 구축",
+      "PostgreSQL/MySQL 관계형 스키마를 설계하고 Next.js, Laravel, Supabase 프런트엔드와 연동",
+      "도메인 연결, 서버 환경 구성 및 Vercel·Linux 호스팅 프로덕션 배포 관리"
     ],
     "tags": [
-      "Frontend",
-      "Backend",
-      "Database"
+      "Next.js",
+      "Laravel",
+      "PostgreSQL"
     ]
   },
   {
     "title": "Laboratory Assistant",
+    "title_id": "Asisten Praktikum",
+    "title_zh": "实验助教",
+    "title_ja": "実習アシスタント",
+    "title_ko": "실습 조교",
     "role": "AMIKOM University Yogyakarta",
     "role_id": "Universitas AMIKOM Yogyakarta",
-    "role_zh": "日惹AMIKOM大学",
+    "role_zh": "日惹 AMIKOM 大学",
     "role_ja": "アミコム大学ジョグジャカルタ校",
     "role_ko": "아미콤 대학교 욕야카르타",
     "location": "Yogyakarta, Indonesia",
     "logo": "https://pbs.twimg.com/profile_images/1411925480911953927/HtzC6UuZ_400x400.jpg",
-    "period": "2025 — 2026",
-    "description": "Served as a practical assistant for Data Structures, Programming Language 2, and Structured Programming, supporting both regular and international classes over 3 semesters.",
-    "description_id": "Bertanggung jawab sebagai asisten praktikum untuk mata kuliah Struktur Data, Bahasa Pemrograman 2, dan Pemrograman Terstruktur, baik di kelas reguler maupun internasional.",
-    "description_zh": "担任数据结构、编程语言2和结构化编程的实验助教，在3个学期内支持普通班和国际班。",
-    "description_ja": "データ構造、プログラミング言語2、構造化プログラミングの実習補助を3学期にわたり、通常クラスと国際クラスの両方で担当しました。",
-    "description_ko": "자료 구조, 프로그래밍 언어 2, 구조화 프로그래밍 실습 보조를 3학기 동안 정규반과 국제반 모두에서 담당했습니다.",
+    "period": "2025 - 2026",
+    "description": "Practical lab instructor for Data Structures, Programming Language 2, and Structured Programming across both regular and international undergraduate classes over three semesters.",
+    "description_id": "Instruktur pendamping praktikum untuk mata kuliah Struktur Data, Bahasa Pemrograman 2, dan Pemrograman Terstruktur pada kelas reguler maupun kelas internasional selama tiga semester.",
+    "description_zh": "连续三个学期担任普通班与国际班《数据结构》《编程语言 2》及《结构化编程》课程的实验指导助教。",
+    "description_ja": "3学期にわたり、通常クラスおよび国際クラスの両方で「データ構造」「プログラミング言語2」「構造化プログラミング」の実習指導を担当。",
+    "description_ko": "3학기 동안 정규반과 국제반 학부생을 대상으로 자료구조, 프로그래밍 언어 2, 구조화 프로그래밍 실습 수업을 지도했습니다.",
     "points": [
-      "Guiding students directly during practical sessions and programming exercises",
-      "Explaining concepts, assisting with debugging, and providing feedback on students' code",
-      "Supporting lecturers in preparing practical modules and evaluating student assignments"
+      "Instructed weekly coding lab sessions and live debugging walkthroughs for regular (Indonesian) and international (English) classes",
+      "Reviewed student source code, explained algorithmic complexity and pointer/data-structure bugs, and graded practical exams",
+      "Coordinated with lecturers to prepare weekly lab modules, problem sets, and evaluation rubrics"
     ],
     "points_id": [
-      "Membimbing mahasiswa dalam sesi praktikum dan latihan pemrograman secara langsung",
-      "Memberikan penjelasan konsep, membantu debugging, dan memberikan umpan balik terhadap kode mahasiswa",
-      "Mendukung dosen dalam menyiapkan modul praktikum dan mengevaluasi tugas mahasiswa"
+      "Memandu sesi praktikum pemrograman mingguan dan pendampingan debugging langsung di kelas reguler (Bahasa Indonesia) dan internasional (Bahasa Inggris)",
+      "Meninjau kode mahasiswa, menjelaskan alur struktur data dan perbaikan bug logika, serta menilai ujian praktikum",
+      "Berkoordinasi dengan dosen pengampu dalam menyusun modul latihan mingguan dan rubrik penilaian tugas"
     ],
     "points_zh": [
-      "在实验课和编程练习中直接指导学生",
-      "解释概念，协助调试，并提供对学生代码的反馈",
-      "协助讲师准备实验模块并评估学生作业"
+      "使用印尼语（普通班）和英语（国际班）指导每周编程实验课与现场代码调试",
+      "审阅学生代码，讲解数据结构原理与逻辑错误修复，并评定实验考核成绩",
+      "配合授课教师编写每周实验指导模块、练习题与评分标准"
     ],
     "points_ja": [
-      "実習セッションやプログラミング演習で学生を直接指導",
-      "概念の説明、デバッグの支援、学生のコードに対するフィードバックを提供",
-      "講師の実習モジュールの準備と学生の課題の評価をサポート"
+      "通常クラス（インドネシア語）と国際クラス（英語）で毎週のコーディング実習とライブデバッグ指導を実施",
+      "学生のコードをレビューし、データ構造の動作やバグの原因を解説するとともに実技試験を採点",
+      "担当教員と連携して週次の実習モジュール、演習課題、評価基準を作成"
     ],
     "points_ko": [
-      "실습 세션 및 프로그래밍 연습에서 학생 직접 지도",
-      "개념 설명, 디버깅 지원 및 학생 코드에 대한 피드백 제공",
-      "강사의 실습 모듈 준비 및 학생 과제 평가 지원"
+      "정규반(인도네시아어)과 국제반(영어)에서 주간 코딩 실습 및 실시간 디버깅 지도 진행",
+      "학생 소스 코드를 리뷰하고 자료구조 원리 및 로직 버그 해결법을 설명하며 실기 시험 채점 수행",
+      "담당 교수진과 협력하여 주간 실습 모듈, 연습 문제 및 평가 루브릭 제작"
     ],
     "tags": [
-      "Teaching Assistant",
       "Data Structures",
-      "Programming"
+      "Algorithms",
+      "Code Review"
     ]
   },
   {
-    "title": "IT Internship",
+    "title": "IT Support & Network Intern",
+    "title_id": "Magang Teknisi Jaringan & IT",
+    "title_zh": "网络与 IT 技术实习生",
+    "title_ja": "ネットワーク・ITサポートインターン",
+    "title_ko": "네트워크 및 IT 지원 인턴",
     "role": "ADI Computer",
     "role_id": "ADI Computer",
     "role_zh": "ADI Computer",
@@ -342,43 +306,42 @@ export const experiences = [
     "location": "Kotamobagu, Indonesia",
     "logo": "",
     "period": "2021",
-    "description": "Completed an internship at ADI Computer focusing on network installation, computer assembly, operating system installation, and network troubleshooting.",
-    "description_id": "Magang di ADI Computer dengan fokus pada instalasi jaringan, perakitan komputer, instalasi sistem operasi, dan troubleshooting jaringan.",
-    "description_zh": "在ADI Computer实习，负责网络安装、电脑组装、操作系统安装和网络故障排除。",
-    "description_ja": "ADI Computerでインターンシップを経験し、ネットワーク設置、PC組み立て、OSインストール、ネットワークのトラブルシューティングを担当しました。",
-    "description_ko": "ADI Computer에서 인턴십을 하며 네트워크 설치, 컴퓨터 조립, 운영체제 설치, 네트워크 문제 해결을 수행했습니다.",
+    "description": "Hands-on technical internship handling LAN cabling, workstation assembly, OS provisioning, and hardware/network diagnostics for local office and retail clients.",
+    "description_id": "Magang teknis lapangan yang menangani instalasi kabel jaringan LAN, perakitan PC workstation, instalasi sistem operasi, serta diagnosis gangguan perangkat keras dan jaringan bagi klien kantor maupun ritel.",
+    "description_zh": "负责本地办公与零售客户局域网布线、工作站组装、操作系统部署以及硬件与网络故障排查的技术实习。",
+    "description_ja": "オフィスや個人顧客向けに LAN 配線、PC・ワークステーション組立、OS 導入、ハードウェアおよびネットワーク障害診断を行う技術インターンシップ。",
+    "description_ko": "지역 사무실 및 소매 고객을 대상으로 LAN 배선, 워크스테이션 조립, OS 설치, 하드웨어 및 네트워크 장애 진단을 수행한 현장 기술 인턴십입니다.",
     "points": [
-      "Installed and configured local network infrastructure for office and user needs",
-      "Assembled and maintained personal computers and workstation units",
-      "Installed operating systems and performed troubleshooting for connectivity issues"
+      "Crimped, routed, and configured local area networks (LAN) and routers for small office setups",
+      "Assembled desktop workstations, replaced faulty hardware components, and configured BIOS/OS installations",
+      "Diagnosed driver, storage, and connectivity failures on customer machines"
     ],
     "points_id": [
-      "Menginstal dan mengkonfigurasi jaringan lokal sesuai kebutuhan pengguna dan kantor",
-      "Merakit dan merawat komputer serta unit workstation",
-      "Menginstal sistem operasi dan menangani masalah konektivitas jaringan"
+      "Memasang pengkabelan jaringan lokal (LAN) dan mengonfigurasi perangkat router untuk kebutuhan jaringan kantor skala kecil",
+      "Merakit unit PC workstation, mengganti komponen perangkat keras bermasalah, serta menyiapkan instalasi sistem operasi",
+      "Mendiagnosis kendala driver, media penyimpanan, dan putusnya koneksi jaringan pada perangkat pelanggan"
     ],
     "points_zh": [
-      "根据用户和办公需求安装并配置局域网基础设施",
-      "组装和维护个人电脑及工作站设备",
-      "安装操作系统并排查网络连接问题"
+      "为小型办公环境铺设并配置局域网（LAN）线缆与路由器",
+      "组装台式工作站、更换故障硬件并完成 BIOS 与操作系统安装配置",
+      "排查客户设备的驱动、存储及网络连接故障"
     ],
     "points_ja": [
-      "利用者やオフィスのニーズに合わせてLAN環境を設置・構成",
-      "パソコンやワークステーションの組み立てと保守を担当",
-      "OSのインストールとネットワーク接続のトラブルシューティングを実施"
+      "小規模オフィス向けに LAN ケーブル敷設およびルーター設定を実施",
+      "デスクトップ PC の組み立て、故障パーツの交換、BIOS・OS のセットアップを担当",
+      "顧客端末のドライバー不具合、ストレージ障害、ネットワーク接続トラブルを診断・復旧"
     ],
     "points_ko": [
-      "사용자와 사무실 요구에 맞춰 로컬 네트워크 설치 및 구성",
-      "개인용 컴퓨터 및 워크스테이션 조립 및 유지보수",
-      "운영체제 설치 및 네트워크 연결 문제 해결"
+      "소규모 사무실 환경에 맞춘 LAN 케이블 포설 및 라우터 네트워크 구성",
+      "데스크톱 워크스테이션 조립, 불량 하드웨어 교체 및 BIOS/OS 설치 수행",
+      "고객 기기의 드라이버, 저장장치 및 네트워크 연결 오류 진단 및 복구"
     ],
     "tags": [
-      "Networking",
-      "Computer Assembly",
-      "OS Installation",
-      "Troubleshooting"
+      "LAN Networking",
+      "Hardware Diagnostics",
+      "System Provisioning"
     ]
-  },
+  }
 ];
 
 export const educations = [
@@ -387,21 +350,21 @@ export const educations = [
     "title_id": "S1 Sistem Informasi",
     "title_zh": "信息系统学士",
     "title_ja": "情報システム学士",
-    "title_ko": "정보 시스템 학사",
+    "title_ko": "정보시스템 학사",
     "role": "AMIKOM University Yogyakarta",
     "role_id": "Universitas AMIKOM Yogyakarta",
-    "role_zh": "日惹AMIKOM大学",
+    "role_zh": "日惹 AMIKOM 大学",
     "role_ja": "アミコム大学ジョグジャカルタ校",
     "role_ko": "아미콤 대학교 욕야카르타",
     "location": "Yogyakarta, Indonesia",
-    "period": "2023 — Present",
-    "description": "Currently pursuing a degree in Information Systems with a focus on web development, software engineering, and database management.",
-    "description_id": "Saat ini sedang menempuh pendidikan S1 Sistem Informasi dengan fokus pada pengembangan web, rekayasa perangkat lunak, dan manajemen basis data.",
-    "description_zh": "目前正在攻读信息系统学位，专注于Web开发、软件工程和数据库管理。",
-    "description_ja": "現在、情報システムの学位を取得中で、ウェブ開発、ソフトウェアエンジニアリング、データベース管理に焦点を当てています。",
-    "description_ko": "현재 웹 개발, 소프트웨어 엔지니어링 및 데이터베이스 관리에 중점을 둔 정보 시스템 학위를 취득 중입니다.",
+    "period": "2023 - Present",
+    "description": "Coursework and applied projects in software engineering, relational databases, enterprise information systems, and applied machine learning.",
+    "description_id": "Fokus studi dan proyek terapan pada rekayasa perangkat lunak, perancangan basis data relasional, sistem informasi organisasi, serta machine learning terapan.",
+    "description_zh": "主修软件工程、关系型数据库、企业信息系统与应用机器学习。",
+    "description_ja": "ソフトウェア工学、リレーショナルデータベース、情報システム設計、応用機械学習を中心に専攻。",
+    "description_ko": "소프트웨어 공학, 관계형 데이터베이스, 정보시스템 설계 및 응용 머신러닝을 중점적으로 수학 중입니다.",
     "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXzAOh5RU1VRgDxIzxvrpAIqy3Mp6xMfGqD9TyrvQBot_HiZkWVG9MoZ8&s=30",
-    "tags": ["Software Engineering", "Web Development", "Database Management"]
+    "tags": ["Software Engineering", "Relational Databases", "Applied ML"]
   },
   {
     "title": "Computer and Network Engineering (TKJ)",
@@ -415,14 +378,14 @@ export const educations = [
     "role_ja": "SMK Budi Utomo Gadingmangu",
     "role_ko": "SMK Budi Utomo Gadingmangu",
     "location": "Jombang, Indonesia",
-    "period": "2019 — 2022",
-    "description": "Learned the fundamentals of computer networking, hardware assembly, server administration, and network security.",
-    "description_id": "Mempelajari dasar-dasar jaringan komputer, perakitan perangkat keras, administrasi server, dan keamanan jaringan.",
-    "description_zh": "学习了计算机网络基础、硬件组装、服务器管理和网络安全。",
-    "description_ja": "コンピュータネットワークの基礎、ハードウェアの組み立て、サーバー管理、ネットワークセキュリティを学びました。",
-    "description_ko": "컴퓨터 네트워크 기초, 하드웨어 조립, 서버 관리 및 네트워크 보안을 배웠습니다.",
+    "period": "2019 - 2022",
+    "description": "Vocational training in MikroTik routing (MTCNA), Linux server administration, LAN infrastructure, and PC hardware assembly.",
+    "description_id": "Pendidikan kejuruan pada konfigurasi routing MikroTik (MTCNA), administrasi server Linux, infrastruktur jaringan lokal, dan perakitan perangkat keras.",
+    "description_zh": "接受 MikroTik 路由配置（MTCNA）、Linux 服务器管理、局域网架构与计算机硬件组装职业训练。",
+    "description_ja": "MikroTik ルーティング（MTCNA）、Linux サーバー管理、LAN インフラ構築、PC ハードウェア組立を習得。",
+    "description_ko": "MikroTik 라우팅(MTCNA), Linux 서버 관리, LAN 인프라 구축 및 PC 하드웨어 조립을 전공했습니다.",
     "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-LHfFCVRXgA_dJvvh_pqks6nzdAhXNlCIVKaYdmcRlg&s=10",
-    "tags": ["Networking", "Hardware", "Server Administration"]
+    "tags": ["MikroTik MTCNA", "Linux Administration", "Networking"]
   }
 ];
 
@@ -430,20 +393,20 @@ export const projects = [
   {
     "slug": "ereport",
     "title": "E-Report System",
-    "desc": "An AI-based digital complaint system for schools.",
-    "desc_id": "Sistem pengaduan digital berbasis AI untuk sekolah.",
-    "desc_zh": "一个基于AI的学校数字投诉系统。",
-    "desc_ja": "学校向けのAIベースのデジタル苦情システム。",
-    "desc_ko": "학교를 위한 AI 기반 디지털 불만 접수 시스템.",
-    "overview": "A school complaint system that uses AI to analyze reports and provides role-based access for administrators and reporters. It centralizes submissions and supports more organized follow-up by the school administration.",
-    "overview_id": "Sistem pengaduan sekolah yang menggunakan AI untuk menganalisis laporan serta menyediakan akses berbasis peran bagi admin dan pelapor. Sistem ini memusatkan pengajuan laporan dan mendukung tindak lanjut yang lebih terorganisasi oleh administrasi sekolah.",
-    "overview_zh": "一套面向学校的投诉系统，使用AI分析报告，并为管理员和报告者提供基于角色的访问权限。它集中管理报告提交，并帮助学校行政部门更有条理地跟进处理。",
-    "overview_ja": "AIで報告を分析し、管理者と報告者に役割ベースのアクセスを提供する学校向け苦情システムです。報告を一元管理し、学校管理部門による整理されたフォローアップを支援します。",
-    "overview_ko": "AI로 신고 내용을 분석하고 관리자와 신고자에게 역할 기반 접근 권한을 제공하는 학교 민원 시스템입니다. 신고를 한곳에서 관리하고 학교 행정팀이 체계적으로 후속 조치할 수 있도록 지원합니다.",
+    "desc": "Role-based school complaint platform with Gemini AI triage for categorizing and prioritizing student reports.",
+    "desc_id": "Platform pengaduan sekolah berbasis peran dengan klasifikasi laporan otomatis menggunakan Gemini AI.",
+    "desc_zh": "集成 Gemini AI 自动分类与角色权限管理的学校投诉处理平台。",
+    "desc_ja": "Gemini AI による報告分類とロールベース権限管理を備えた学校向け通報管理システム。",
+    "desc_ko": "Gemini AI 기반 자동 분류 및 역할 기반 권한 관리를 갖춘 학교 민원 처리 플랫폼.",
+    "overview": "Built with Laravel and Tailwind CSS to replace scattered paper/chat reports in schools. Incoming student submissions are summarized and categorized via Gemini AI, routed to school administrators through role-based dashboards, and tracked from open ticket to resolution.",
+    "overview_id": "Dibangun menggunakan Laravel dan Tailwind CSS untuk menggantikan alur pengaduan siswa yang sebelumnya tersebar di chat dan formulir manual. Setiap laporan yang masuk diringkas serta dikategorikan otomatis menggunakan Gemini AI, lalu diteruskan ke dashboard admin sekolah sesuai hak akses untuk dilacak status tindak lanjutnya.",
+    "overview_zh": "使用 Laravel 与 Tailwind CSS 构建，旨在取代分散的纸质与聊天投诉流程。系统调用 Gemini AI 对学生提交的报告进行摘要与分类，并通过基于角色的仪表板分配给学校管理员跟进处理状态。",
+    "overview_ja": "紙やチャットに分散していた学校の相談・通報窓口を一元化するため、Laravel と Tailwind CSS で構築。投稿された報告を Gemini AI で要約・分類し、管理者ごとの権限別ダッシュボードで受付から解決まで追跡できます。",
+    "overview_ko": "수기 및 메신저로 분산되던 학교 내 민원 접수를 일원화하기 위해 Laravel과 Tailwind CSS로 구축했습니다. 접수된 신고를 Gemini AI로 요약·분류하고, 관리자 역할별 대시보드에서 처리 상태를 끝까지 추적할 수 있습니다.",
     "role": "Fullstack Web Developer",
     "role_id": "Fullstack Web Developer",
-    "role_zh": "全栈Web开发人员",
-    "role_ja": "フルスタックWeb開発者",
+    "role_zh": "全栈 Web 开发者",
+    "role_ja": "フルスタック Web 開発者",
     "role_ko": "풀스택 웹 개발자",
     "tags": [
       "Laravel",
@@ -454,30 +417,28 @@ export const projects = [
     "githubUrl": "https://github.com/raihanardiansah/ereport",
     "featured": true
   },
-
   {
     "slug": "svarga-app",
     "title": "Svarga Cafe App",
-    "desc": "An F&B ordering application built for Svarga Cafe.",
-    "desc_id": "Aplikasi pemesanan F&B yang dibangun untuk Svarga Cafe.",
-    "desc_zh": "为Svarga Cafe构建的餐饮订购应用程序。",
-    "desc_ja": "Svarga Cafe向けに開発された飲食注文アプリ。",
-    "desc_ko": "Svarga Cafe용 F&B 주문 애플리케이션.",
-    "overview": "A cashier application built for Svarga Cafe to support point-of-sale transactions, ordering, and stock management. It helps staff record orders consistently and manage daily cafe operations in one system.",
-    "overview_id": "Aplikasi kasir untuk Svarga Cafe yang mendukung transaksi point-of-sale, pemesanan, dan manajemen stok. Sistem ini membantu staf mencatat pesanan secara konsisten dan mengelola operasional kafe harian dalam satu sistem.",
-    "overview_zh": "为Svarga Cafe构建的收银应用，支持销售点交易、点单和库存管理。它帮助员工一致地记录订单，并在一个系统中管理日常咖啡馆运营。",
-    "overview_ja": "Svarga Cafe向けに構築したレジアプリで、POS取引、注文、在庫管理をサポートします。スタッフが注文を一貫して記録し、日々のカフェ運営を一つのシステムで管理できるようにします。",
-    "overview_ko": "Svarga Cafe를 위해 구축한 계산대 애플리케이션으로 POS 거래, 주문 및 재고 관리를 지원합니다. 직원이 주문을 일관되게 기록하고 일상적인 카페 운영을 하나의 시스템에서 관리하도록 돕습니다.",
-    "role": "Fullstack Developer",
-    "role_id": "Fullstack Developer",
-    "role_zh": "全栈开发人员",
-    "role_ja": "フルスタック開発者",
-    "role_ko": "풀스택 개발자",
+    "desc": "Android F&B ordering and point-of-sale client built in Kotlin, backed by a CodeIgniter 3 REST API.",
+    "desc_id": "Aplikasi Android pemesanan menu dan kasir (POS) berbasis Kotlin yang terhubung ke REST API CodeIgniter 3.",
+    "desc_zh": "基于 Kotlin 开发的 Android 餐饮点单与收银客户端，后端对接 CodeIgniter 3 REST API。",
+    "desc_ja": "Kotlin 製の Android 飲食注文・POS クライアント（バックエンドは CodeIgniter 3 REST API）。",
+    "desc_ko": "CodeIgniter 3 REST API와 연동되는 Kotlin 기반 Android 식음료 주문 및 POS 클라이언트.",
+    "overview": "Native Android ordering and cashier client built for Svarga Cafe. Handles menu browsing by category, cart and order recording, stock availability updates, and transaction synchronization over REST endpoints.",
+    "overview_id": "Aplikasi pemesanan dan kasir native Android untuk operasional harian Svarga Cafe. Menangani katalog menu per kategori, pencatatan keranjang pesanan, pembaruan ketersediaan stok, serta sinkronisasi transaksi melalui REST API.",
+    "overview_zh": "专为 Svarga Cafe 日常运营开发的原生 Android 点单与收银应用，支持分类菜单浏览、订单记录、库存状态更新及通过 REST 接口同步交易数据。",
+    "overview_ja": "Svarga Cafe の店舗業務向けに開発したネイティブ Android アプリ。カテゴリ別メニュー表示、注文カート記録、在庫ステータス更新、REST エンドポイント経由の取引同期を処理します。",
+    "overview_ko": "Svarga Cafe 매장 운영을 위해 구축한 네이티브 Android 주문·결제 앱입니다. 카테고리별 메뉴 조회, 장바구니 및 주문 기록, 재고 상태 업데이트, REST API 기반 거래 동기화를 처리합니다.",
+    "role": "Mobile & Backend Developer",
+    "role_id": "Mobile & Backend Developer",
+    "role_zh": "移动端与后端开发",
+    "role_ja": "モバイル・バックエンド開発",
+    "role_ko": "모바일 및 백엔드 개발",
     "tags": [
       "Kotlin",
       "Android",
-      "CodeIgniter 3",
-      "Postman"
+      "REST API"
     ],
     "gallery": ["/svarga1.png"],
     "githubUrl": "https://github.com/raihanardiansah/svargaApp",
@@ -486,56 +447,53 @@ export const projects = [
   {
     "slug": "manukan-one",
     "title": "Manukan One",
-    "desc": "An information system for community database management, attendance, and event scheduling.",
-    "desc_id": "Sistem informasi untuk manajemen database komunitas, presensi, dan penjadwalan kegiatan.",
-    "desc_zh": "用于社区数据库管理、出勤和活动安排的信息系统。",
-    "desc_ja": "コミュニティのデータベース管理、出席、イベントのスケジューリングのための情報システム。",
-    "desc_ko": "커뮤니티 데이터베이스 관리, 출석 및 이벤트 예약을 위한 정보 시스템.",
-    "overview": "Built a scalable fullstack application utilizing Next.js and Supabase to handle real-time attendance and community data management seamlessly.",
-    "overview_id": "Membangun aplikasi fullstack yang terukur menggunakan Next.js dan Supabase untuk menangani presensi real-time dan manajemen data komunitas secara mulus.",
-    "overview_zh": "构建了一个可扩展的全栈应用程序，利用Next.js和Supabase无缝处理实时出勤和社区数据管理。",
-    "overview_ja": "Next.jsとSupabaseを活用したスケーラブルなフルスタックアプリケーションを構築し、リアルタイムの出欠とコミュニティデータ管理をシームレスに処理します。",
-    "overview_ko": "Next.js 및 Supabase를 활용하여 실시간 출석 및 커뮤니티 데이터 관리를 원활하게 처리하는 확장 가능한 풀스택 애플리케이션을 구축했습니다.",
+    "desc": "Production community portal for member records, digital attendance check-ins, leave requests, and activity schedules.",
+    "desc_id": "Portal informasi komunitas aktif untuk manajemen data anggota, presensi digital, pengajuan izin, dan jadwal kegiatan.",
+    "desc_zh": "在运行的社区信息门户，支持成员档案管理、数字考勤签到、请假申请与活动排期。",
+    "desc_ja": "会員データベース、デジタル出席登録、欠席連絡、行事予定を管理する運用中のコミュニティポータル。",
+    "desc_ko": "회원 명부 관리, 디지털 출석 체크, 사유서 제출 및 일정 관리를 지원하는 실운영 커뮤니티 포털.",
+    "overview": "Deployed at manukan.web.id using Next.js, TypeScript, and Supabase. Centralizes member directories, real-time event attendance logging, permission workflows, and admin reporting for local youth/community organizers.",
+    "overview_id": "Berjalan di produksi (manukan.web.id) menggunakan Next.js, TypeScript, dan Supabase. Memusatkan direktori anggota, pencatatan presensi kegiatan secara real-time, alur pengajuan izin, serta rekapitulasi laporan bagi pengurus komunitas.",
+    "overview_zh": "基于 Next.js、TypeScript 与 Supabase 构建并部署于 manukan.web.id，为社区管理员集中提供成员目录、实时活动考勤、请假审批与统计报表功能。",
+    "overview_ja": "Next.js・TypeScript・Supabase で構築し manukan.web.id にて本番稼働中。名簿管理、リアルタイム出席記録、欠席申請フロー、運営向け集計レポートを一元化しています。",
+    "overview_ko": "Next.js, TypeScript, Supabase로 구축하여 manukan.web.id에서 실제 운영 중인 시스템입니다. 회원 디렉터리, 실시간 행사 출석 기록, 불참 사유 신청 및 운영진 리포트를 통합 관리합니다.",
     "role": "Fullstack Developer",
     "role_id": "Fullstack Developer",
-    "role_zh": "全栈开发人员",
+    "role_zh": "全栈开发者",
     "role_ja": "フルスタック開発者",
     "role_ko": "풀스택 개발자",
     "tags": [
-      "React",
-      "TypeScript",
       "Next.js",
-      "Supabase",
-      "Vercel"
+      "TypeScript",
+      "Supabase"
     ],
     "gallery": ["/manukan1.png", "/manukan2.png", "/manukan3.png", "/manukan4.png"],
     "liveUrl": "https://manukan.web.id",
-    "liveLabel": "Live web",
+    "liveLabel": "manukan.web.id",
     "featured": true
   },
   {
     "slug": "caffe-app",
     "title": "Caffe",
-    "desc": "A beautiful personal finance and habit tracking dashboard with dynamic theme support.",
-    "desc_id": "Dashboard pelacak keuangan pribadi dan kebiasaan yang memanjakan mata dengan dukungan tema dinamis.",
-    "desc_zh": "一个漂亮的个人理财和习惯跟踪仪表板，支持动态主题。",
-    "desc_ja": "ダイナミックテーマをサポートする、美しい個人の財務および習慣追跡ダッシュボード。",
-    "desc_ko": "동적 테마를 지원하는 아름다운 개인 재무 및 습관 추적 대시보드.",
-    "overview": "Designed and engineered an aesthetically pleasing financial tracker with features like asset tracking, cash flow, and daily mood logging.",
-    "overview_id": "Merancang dan merekayasa pelacak keuangan yang estetis dengan fitur seperti pelacakan aset, arus kas, dan pencatatan suasana hati harian.",
-    "overview_zh": "设计并开发了一款美观的财务跟踪器，具有资产跟踪、现金流和每日情绪记录等功能。",
-    "overview_ja": "資産追跡、キャッシュフロー、毎日の気分の記録などの機能を備えた、美しく魅力的な財務トラッカーを設計・開発しました。",
-    "overview_ko": "자산 추적, 현금 흐름 및 일일 기분 기록과 같은 기능을 갖춘 미적으로 만족스러운 재무 추적기를 설계하고 개발했습니다.",
+    "desc": "Personal finance ledger and daily habit tracker supporting multi-wallet balances, cash-flow logs, and routine streaks.",
+    "desc_id": "Aplikasi pencatatan keuangan pribadi dan kebiasaan harian dengan fitur saldo multi-dompet serta rekap arus kas.",
+    "desc_zh": "支持多账户资产记录、现金流统计与日常习惯打卡的个人财务与习惯追踪应用。",
+    "desc_ja": "複数ウォレットの資産管理、収支ログ、日次習慣トラッキングを統合した個人向け管理ダッシュボード。",
+    "desc_ko": "다중 지갑 잔액, 현금 흐름 기록, 일일 습관 체크를 통합한 개인 재무 및 루틴 관리 대시보드.",
+    "overview": "Web application built with Next.js and Tailwind CSS combining personal net-worth tracking, income/expense categorization, daily mood notes, and habit completion logs in a single workspace.",
+    "overview_id": "Aplikasi web berbasis Next.js dan Tailwind CSS yang menggabungkan pemantauan total aset, kategorisasi pemasukan/pengeluaran, catatan harian, serta pelacakan konsistensi kebiasaan dalam satu ruang kerja.",
+    "overview_zh": "采用 Next.js 与 Tailwind CSS 构建的 Web 应用，将个人净资产追踪、收支分类统计、每日状态笔记与习惯完成记录整合在同一工作区中。",
+    "overview_ja": "Next.js と Tailwind CSS で構築した Web アプリ。資産総額の推移、収支カテゴリ集計、日次メモ、習慣達成ログを一つの画面で管理できます。",
+    "overview_ko": "Next.js와 Tailwind CSS로 제작한 웹 애플리케이션으로 자산 총액 추적, 수입·지출 분류, 일일 메모 및 습관 달성 기록을 한 화면에서 관리할 수 있습니다.",
     "role": "Creator & Developer",
-    "role_id": "Kreator & Developer",
-    "role_zh": "创作者 & 开发人员",
-    "role_ja": "クリエイター & 開発者",
-    "role_ko": "제작자 & 개발자",
+    "role_id": "Creator & Developer",
+    "role_zh": "独立开发",
+    "role_ja": "個人開発",
+    "role_ko": "개인 개발",
     "tags": [
       "Next.js",
       "React",
-      "Tailwind CSS",
-      "Vercel"
+      "Tailwind CSS"
     ],
     "gallery": ["/caffe1.png", "/caffe2.png", "/caffe1.jpg", "/caffe2.jpg", "/caffe3.jpg", "/caffe4.jpg", "/caffe5.jpg", "/caffe6.jpg", "/caffe7.jpg", "/caffe8.jpg", "/caffe9.jpg", "/caffe10.jpg", "/caffe11.jpg"],
     "liveUrl": "https://caffe-han.vercel.app",
@@ -545,26 +503,25 @@ export const projects = [
   {
     "slug": "bolatix",
     "title": "Bolatix",
-    "desc": "A modern ticket booking and sports management application.",
-    "desc_id": "Aplikasi manajemen olahraga dan pemesanan tiket yang modern.",
-    "desc_zh": "现代化的门票预订和体育管理应用程序。",
-    "desc_ja": "モダンなチケット予約およびスポーツ管理アプリケーション。",
-    "desc_ko": "현대적인 티켓 예약 및 스포츠 관리 애플리케이션.",
-    "overview": "Developed a comprehensive platform for sports ticketing and event management using React and TypeScript for strong type safety.",
-    "overview_id": "Mengembangkan platform komprehensif untuk tiket olahraga dan manajemen acara menggunakan React dan TypeScript untuk keamanan tipe yang kuat.",
-    "overview_zh": "开发了一个综合的体育票务和赛事管理平台，使用React和TypeScript以实现强类型安全。",
-    "overview_ja": "強力な型安全性を持つReactとTypeScriptを使用して、スポーツのチケット発行とイベント管理のための包括的なプラットフォームを開発しました。",
-    "overview_ko": "강력한 타입 안전성을 위해 React 및 TypeScript를 사용하여 스포츠 발권 및 이벤트 관리를 위한 포괄적인 플랫폼을 개발했습니다.",
+    "desc": "Football match discovery and mobile ticket booking web app featuring league filters, seat selection, and digital tickets.",
+    "desc_id": "Aplikasi pemesanan tiket pertandingan sepak bola dengan fitur filter liga, jadwal laga, dan tiket digital.",
+    "desc_zh": "支持联赛筛选、赛程浏览与电子票预订的足球赛事购票应用。",
+    "desc_ja": "リーグ絞り込み、試合日程検索、デジタルチケット予約を備えたサッカー観戦チケット予約アプリ。",
+    "desc_ko": "리그 필터링, 경기 일정 탐색 및 모바일 티켓 예매 기능을 갖춘 축구 티켓 예약 웹 앱.",
+    "overview": "Built with React, TypeScript, and Vite with a mobile-first flow covering match search (national team and domestic league fixtures), ticket tier selection, user authentication, and order history.",
+    "overview_id": "Dibangun menggunakan React, TypeScript, dan Vite dengan alur antarmuka mobile-first yang mencakup pencarian jadwal laga (Timnas maupun liga domestik), pemilihan kategori tiket, autentikasi pengguna, serta riwayat tiket.",
+    "overview_zh": "使用 React、TypeScript 与 Vite 构建的移动端优先购票流程，涵盖国家队与职业联赛赛程检索、票档选择、用户登录及订单记录管理。",
+    "overview_ja": "React・TypeScript・Vite を用いてモバイルファーストで設計。代表戦や国内リーグの試合検索、席種選択、ユーザー認証、購入履歴管理の一連のフローを実装しました。",
+    "overview_ko": "React, TypeScript, Vite 기반으로 모바일 퍼스트 예매 흐름을 구현했습니다. 국가대표 및 리그 경기 검색, 좌석 등급 선택, 사용자 인증 및 예매 내역 조회를 지원합니다.",
     "role": "Frontend Developer",
     "role_id": "Frontend Developer",
-    "role_zh": "前端开发人员",
+    "role_zh": "前端开发者",
     "role_ja": "フロントエンド開発者",
     "role_ko": "프론트엔드 개발자",
     "tags": [
       "React",
       "TypeScript",
-      "Vite",
-      "Vercel"
+      "Vite"
     ],
     "gallery": ["/bolatix1.jpg", "/bolatix2.jpg", "/bolatix3.jpg", "/bolatix4.jpg", "/bolatix5.jpg", "/bolatix6.jpg", "/bolatix7.jpg", "/bolatix8.jpg", "/bolatix9.jpg", "/bolatix10.jpg"],
     "githubUrl": "https://github.com/raihanardiansah/bolatix",
@@ -572,51 +529,50 @@ export const projects = [
   },
   {
     "slug": "portofolio",
-    "title": "Portofolio",
-    "desc": "A single-page portfolio with multi-language greetings, dark mode, accordion sections, and a responsive layout.",
-    "desc_id": "Portofolio satu halaman dengan sapaan multi-bahasa, mode gelap, bagian akordeon, dan tata letak yang responsif.",
-    "desc_zh": "一个单页作品集，包含多语言问候、深色模式、手风琴折叠部分和响应式布局。",
-    "desc_ja": "多言語の挨拶、ダークモード、アコーディオンセクション、レスポンシブレイアウトを備えたシングルページポートフォリオ。",
-    "desc_ko": "다국어 인사말, 다크 모드, 아코디언 섹션 및 반응형 레이아웃을 갖춘 단일 페이지 포트폴리오.",
-    "overview": "<p>Building a personal portfolio that is quickly understood by recruiters and clients, showcasing technical thinking and attention to UI details. Successfully increased online visibility and personal branding to attract global recruiters.</p>",
-    "overview_id": "<p>Membangun portofolio pribadi yang cepat dipahami rekruter dan klien, menunjukkan cara berpikir teknis dan perhatian terhadap detail UI. Meningkatkan visibilitas online dan personal branding untuk menarik rekruter global dan tawaran kolaborasi.</p>",
-    "overview_zh": "<p>建立一个招聘人员和客户能快速理解的个人作品集，展示技术思维和对UI细节的关注。成功提高了在线知名度和个人品牌，吸引了全球招聘人员。</p>",
-    "overview_ja": "<p>採用担当者やクライアントが素早く理解できる個人ポートフォリオを構築し、技術的な思考とUIの細部への注意を示します。</p>",
-    "overview_ko": "<p>채용 담당자와 클라이언트가 빠르게 이해할 수 있는 개인 포트폴리오를 구축하여 기술적 사고와 UI 세부 사항에 대한 주의를 보여줍니다.</p>",
-    "role": "Design, frontend development, deployment",
-    "role_id": "Desain, frontend development, deployment",
-    "role_zh": "设计、前端开发、部署",
-    "role_ja": "デザイン、フロントエンド開発、デプロイ",
-    "role_ko": "디자인, 프론트엔드 개발, 배포",
+    "title": "Personal Portfolio & Local CMS",
+    "desc": "Multilingual portfolio site (5 languages) with an in-browser local CMS editor (/admin), printable CV route, and WebGL globe.",
+    "desc_id": "Situs portofolio 5 bahasa yang dilengkapi panel editor konten lokal (/admin), halaman CV siap cetak, dan globe WebGL.",
+    "desc_zh": "支持五种语言切换的个人作品集，内置浏览器端内容管理面板（/admin）、可打印简历页与 WebGL 地球组件。",
+    "desc_ja": "5言語対応のポートフォリオサイト。ブラウザ内 CMS（/admin）、印刷対応 CV ページ、WebGL 地球儀を搭載。",
+    "desc_ko": "5개 국어 전환, 브라우저 기반 로컬 CMS(/admin), 인쇄용 이력서 페이지 및 WebGL 지구본을 갖춘 개인 포트폴리오.",
+    "overview": "<p>Engineered with React 19, Vite, and Tailwind CSS v4 without external CMS dependencies. Content can be edited directly in <code>/admin</code> and exported back into static ES module source (<code>src/data.js</code>), keeping hosting fast and zero-cost while supporting full 5-language localization and A4 PDF print formatting on <code>/cv</code>.</p>",
+    "overview_id": "<p>Dirancang menggunakan React 19, Vite, dan Tailwind CSS v4 tanpa ketergantungan database CMS eksternal. Seluruh data dapat diedit melalui rute <code>/admin</code> lalu diekspor kembali menjadi modul statis <code>src/data.js</code>, mendukung 5 bahasa sekaligus serta tata letak cetak PDF A4 pada halaman <code>/cv</code>.</p>",
+    "overview_zh": "<p>使用 React 19、Vite 与 Tailwind CSS v4 构建，无外部后端依赖。支持在 <code>/admin</code> 面板编辑内容并直接导出为静态模块 <code>src/data.js</code>，兼顾五语种切换与 <code>/cv</code> 页面的 A4 打印排版。</p>",
+    "overview_ja": "<p>外部ヘッドレス CMS に依存せず、React 19・Vite・Tailwind CSS v4 で構築。<code>/admin</code> から編集したデータを静的 ES モジュール（<code>src/data.js</code>）として書き出せる設計と、<code>/cv</code> の A4 印刷レイアウトを備えています。</p>",
+    "overview_ko": "<p>외부 백엔드 의존성 없이 React 19, Vite, Tailwind CSS v4로 구축했습니다. <code>/admin</code>에서 콘텐츠를 편집해 정적 모듈(<code>src/data.js</code>)로 내보낼 수 있으며, 5개 국어 지원과 <code>/cv</code> A4 인쇄 레이아웃을 제공합니다。</p>",
+    "role": "Design & Frontend Engineering",
+    "role_id": "Design & Frontend Engineering",
+    "role_zh": "设计与前端开发",
+    "role_ja": "デザイン・フロントエンド開発",
+    "role_ko": "디자인 및 프런트엔드 개발",
     "tags": [
       "React",
-      "Vite",
       "Tailwind CSS",
-      "JavaScript"
+      "WebGL"
     ],
     "gallery": [],
     "liveUrl": "https://hanwho.vercel.app",
-    "liveLabel": "Live demo",
+    "liveLabel": "hanwho.vercel.app",
     "githubUrl": "https://github.com/raihanardiansah/portofolio"
   },
   {
     "slug": "digital-invitation-suite",
     "title": "Digital Invitation Suite",
-    "desc": "A collection of digital wedding invitation platforms featuring RSVP systems and elegant designs.",
-    "desc_id": "Koleksi platform undangan pernikahan digital yang dilengkapi sistem RSVP dan desain yang elegan.",
-    "desc_zh": "包含RSVP系统和优雅设计的数字婚礼邀请平台系列。",
-    "desc_ja": "RSVPシステムとエレガントなデザインを備えたデジタル結婚式招待状プラットフォームのコレクション。",
-    "desc_ko": "RSVP 시스템과 우아한 디자인을 갖춘 디지털 웨딩 청첩장 플랫폼 컬렉션.",
-    "overview": "Developed digital invitation platforms that let users manage guest lists, collect RSVPs, and present event details through shareable, elegant pages. The platforms replace printed invitations while making guest responses easier to track.",
-    "overview_id": "Mengembangkan platform undangan digital yang memungkinkan pengguna mengelola daftar tamu, mengumpulkan RSVP, dan menampilkan detail acara melalui halaman yang elegan serta mudah dibagikan. Platform ini menggantikan undangan cetak dan memudahkan pelacakan respons tamu.",
-    "overview_zh": "开发了数字邀请平台，让用户能够管理宾客名单、收集RSVP，并通过可分享的优雅页面展示活动详情。该平台可替代纸质请柬，并使宾客回复更易于跟踪。",
-    "overview_ja": "ゲストリストの管理、RSVPの収集、共有しやすく洗練されたページでのイベント詳細表示を可能にするデジタル招待状プラットフォームを開発しました。紙の招待状に代わり、ゲストの回答を追跡しやすくします。",
-    "overview_ko": "게스트 목록 관리, RSVP 수집, 공유하기 쉬운 세련된 페이지를 통한 행사 정보 제공이 가능한 디지털 초대장 플랫폼을 개발했습니다. 종이 초대장을 대체하고 게스트 응답을 더 쉽게 추적할 수 있도록 합니다.",
-    "role": "Fullstack Development, UI/UX Design",
-    "role_id": "Fullstack Development, Desain UI/UX",
-    "role_zh": "全栈开发，UI/UX设计",
-    "role_ja": "フルスタック開発、UI/UXデザイン",
-    "role_ko": "풀스택 개발, UI/UX 디자인",
+    "desc": "PHP and MySQL web invitation system with personalized guest URLs, RSVP attendance tracking, and guestbook moderation.",
+    "desc_id": "Sistem undangan web berbasis PHP dan MySQL dengan tautan nama tamu terpersonalisasi, pelacakan konfirmasi RSVP, dan buku tamu.",
+    "desc_zh": "基于 PHP 与 MySQL 的电子请柬系统，支持专属宾客链接、RSVP 出席统计与留言管理。",
+    "desc_ja": "個別招待リンク生成、RSVP 出欠集計、ゲストブック管理を備えた PHP・MySQL 製デジタル招待状システム。",
+    "desc_ko": "맞춤형 하객 링크, RSVP 참석 여부 집계 및 방명록 관리 기능을 갖춘 PHP·MySQL 기반 디지털 청첩장 시스템.",
+    "overview": "Built with PHP and MySQL so event hosts can generate per-guest invitation links, collect real-time attendance confirmations (RSVP), and export guest response counts without manual spreadsheet tracking.",
+    "overview_id": "Dibangun menggunakan PHP dan MySQL agar penyelenggara acara dapat membuat tautan undangan khusus per nama tamu, merekap konfirmasi kehadiran (RSVP) secara langsung, dan mengelola ucapan buku tamu terpusat di database.",
+    "overview_zh": "使用 PHP 与 MySQL 开发，方便活动主办方生成按宾客姓名定制的邀请链接、实时收集出席回执（RSVP）并在数据库中集中管理祝福留言。",
+    "overview_ja": "PHP と MySQL で開発。招待客ごとの専用 URL 発行、リアルタイムの出欠回答（RSVP）集計、メッセージ管理を一つのデータベースで完結できます。",
+    "overview_ko": "PHP와 MySQL로 개발하여 주최자가 하객별 전용 초대 링크를 생성하고 실시간 참석 여부(RSVP)와 방명록 메시지를 데이터베이스에서 통합 관리할 수 있습니다.",
+    "role": "Fullstack Developer",
+    "role_id": "Fullstack Developer",
+    "role_zh": "全栈开发者",
+    "role_ja": "フルスタック開発者",
+    "role_ko": "풀스택 개발자",
     "tags": [
       "PHP",
       "MySQL"
@@ -627,25 +583,25 @@ export const projects = [
   {
     "slug": "sistem-rekomendasi-saham",
     "title": "Sistem Rekomendasi Saham",
-    "desc": "An intelligent recommendation system designed to analyze and suggest stock market investments.",
-    "desc_id": "Sistem rekomendasi cerdas yang dirancang untuk menganalisis dan menyarankan investasi pasar saham.",
-    "desc_zh": "一个智能推荐系统，旨在分析和建议股票市场投资。",
-    "desc_ja": "株式市場の投資を分析・提案するために設計されたインテリジェントな推奨システム。",
-    "desc_ko": "주식 시장 투자를 분석하고 제안하기 위해 설계된 지능형 추천 시스템.",
-    "overview": "Implemented machine learning algorithms and data analysis techniques using Python to predict and recommend potential stock market options based on historical data.",
-    "overview_id": "Mengimplementasikan algoritma machine learning dan teknik analisis data menggunakan Python untuk memprediksi dan merekomendasikan opsi pasar saham potensial berdasarkan data historis.",
-    "overview_zh": "利用Python实现机器学习算法和数据分析技术，以历史数据为基础预测和推荐潜在的股票市场选择。",
-    "overview_ja": "Pythonを使用して機械学習アルゴリズムとデータ分析手法を実装し、過去のデータに基づいて潜在的な株式市場のオプションを予測および推奨します。",
-    "overview_ko": "Python을 사용하여 머신 러닝 알고리즘 및 데이터 분석 기술을 구현하여 과거 데이터를 기반으로 잠재적인 주식 시장 옵션을 예측하고 추천합니다.",
-    "role": "Data Analyst, Python Developer",
-    "role_id": "Data Analyst, Python Developer",
-    "role_zh": "数据分析师，Python开发人员",
-    "role_ja": "データアナリスト、Python開発者",
-    "role_ko": "데이터 분석가, Python 개발자",
+    "desc": "Python and Streamlit stock screening tool comparing historical price indicators and return metrics.",
+    "desc_id": "Aplikasi penyaringan saham berbasis Python dan Streamlit untuk membandingkan indikator harga historis dan metrik imbal hasil.",
+    "desc_zh": "基于 Python 与 Streamlit 的股票筛选工具，用于对比历史价格指标与收益率数据。",
+    "desc_ja": "過去の株価指標とリターンを比較・スクリーニングする Python・Streamlit 製分析ツール。",
+    "desc_ko": "과거 주가 지표와 수익률 지표를 비교·필터링하는 Python 및 Streamlit 기반 주식 스크리닝 도구.",
+    "overview": "Interactive Streamlit dashboard written in Python that ingests historical market data, computes technical/return indicators, and ranks candidate tickers based on user-selected risk and timeframe filters.",
+    "overview_id": "Dashboard Streamlit berbasis Python yang mengolah data harga saham historis, menghitung indikator teknikal serta imbal hasil, lalu mengurutkan kandidat emiten sesuai filter rentang waktu pengguna.",
+    "overview_zh": "使用 Python 编写的交互式 Streamlit 仪表板，读取历史行情数据并计算技术与收益指标，按用户选定的周期筛选候选标的。",
+    "overview_ja": "Python と Streamlit で構築した分析ダッシュボード。過去の市場データからリターンやテクニカル指標を算出し、期間条件に応じて銘柄候補をランキング表示します。",
+    "overview_ko": "Python으로 작성된 Streamlit 대시보드로 과거 시장 데이터를 불러와 수익률 및 기술적 지표를 계산하고 사용자 필터 조건에 따라 종목 순위를 제시합니다.",
+    "role": "Python Developer",
+    "role_id": "Python Developer",
+    "role_zh": "Python 开发者",
+    "role_ja": "Python 開発者",
+    "role_ko": "Python 개발자",
     "tags": [
       "Python",
-      "Streamlit",
-      "Google Colab"
+      "Pandas",
+      "Streamlit"
     ],
     "gallery": [],
     "githubUrl": "https://github.com/raihanardiansah/sistem-rekomendasi-saham"
@@ -653,25 +609,25 @@ export const projects = [
   {
     "slug": "dashboard-kecanduan-medsos",
     "title": "Dashboard Kecanduan Medsos",
-    "desc": "A data science dashboard visualizing the level of social media addiction among university students.",
-    "desc_id": "Dashboard data science yang memvisualisasikan tingkat kecanduan media sosial di kalangan mahasiswa.",
-    "desc_zh": "一个数据科学仪表板，用于可视化大学生的社交媒体上瘾水平。",
-    "desc_ja": "大学生のソーシャルメディア依存度を可視化するデータサイエンスダッシュボード。",
-    "desc_ko": "대학생의 소셜 미디어 중독 수준을 시각화하는 데이터 과학 대시보드.",
-    "overview": "Processed dataset using Jupyter Notebook and created interactive visual dashboards to help understand behavioral patterns of students regarding social media usage.",
-    "overview_id": "Memproses dataset menggunakan Jupyter Notebook dan membuat dashboard visual interaktif untuk membantu memahami pola perilaku mahasiswa terkait penggunaan media sosial.",
-    "overview_zh": "使用Jupyter Notebook处理数据集并创建交互式可视仪表板，以帮助了解学生在社交媒体使用方面的行为模式。",
-    "overview_ja": "Jupyter Notebookを使用してデータセットを処理し、インタラクティブな視覚的ダッシュボードを作成して、ソーシャルメディアの使用に関する学生の行動パターンの理解を支援します。",
-    "overview_ko": "Jupyter Notebook을 사용하여 데이터 세트를 처리하고 대화형 시각적 대시보드를 생성하여 소셜 미디어 사용과 관련된 학생들의 행동 패턴을 이해하도록 돕습니다.",
-    "role": "Data Scientist, Researcher",
-    "role_id": "Data Scientist, Peneliti",
-    "role_zh": "数据科学家，研究员",
-    "role_ja": "データサイエンティスト、研究者",
-    "role_ko": "데이터 과학자, 연구원",
+    "desc": "Exploratory Streamlit dashboard analyzing survey data on university students' daily social media usage and sleep/study impact.",
+    "desc_id": "Dashboard eksplorasi data berbasis Streamlit yang memetakan pola durasi pemakaian media sosial mahasiswa terhadap jam tidur dan akademik.",
+    "desc_zh": "基于 Streamlit 的探索性数据看板，分析大学生社交媒体使用时长与睡眠、学业表现的关系。",
+    "desc_ja": "大学生の SNS 利用時間と睡眠・学業への影響を可視化する Streamlit データ分析ダッシュボード。",
+    "desc_ko": "대학생의 일일 SNS 사용 시간과 수면·학업 영향을 분석 및 시각화한 Streamlit 데이터 대시보드.",
+    "overview": "Cleaned and aggregated student survey datasets in Python/Pandas and published interactive cross-filter charts in Streamlit to examine correlations between screen time, platform preference, and academic fatigue.",
+    "overview_id": "Membersihkan dan mengagregasi dataset survei mahasiswa menggunakan Python dan Pandas, lalu menyajikannya ke grafik interaktif Streamlit untuk melihat korelasi antara durasi layar, platform dominan, dan dampak ke aktivitas akademik.",
+    "overview_zh": "使用 Python 与 Pandas 清洗聚合学生问卷数据集，并通过 Streamlit 交互图表展示屏幕使用时长、平台偏好与学业疲劳度之间的关联。",
+    "overview_ja": "Python / Pandas で学生アンケートデータを前処理・集計し、スクリーンタイムや利用プラットフォームと学業・睡眠への影響を Streamlit 上で対話的に可視化しました。",
+    "overview_ko": "Python과 Pandas로 대학생 설문 데이터를 정제·집계하고, 화면 사용 시간 및 주요 플랫폼과 학업 피로도 간의 상관관계를 Streamlit 인터랙티브 차트로 구현했습니다.",
+    "role": "Data Analyst",
+    "role_id": "Data Analyst",
+    "role_zh": "数据分析",
+    "role_ja": "データアナリスト",
+    "role_ko": "데이터 분석",
     "tags": [
       "Python",
-      "Streamlit",
-      "Google Colab"
+      "Pandas",
+      "Streamlit"
     ],
     "gallery": [],
     "githubUrl": "https://github.com/raihanardiansah/Dashboard-Kecanduan-Media-Sosial-Mahasiswa"
@@ -679,25 +635,25 @@ export const projects = [
   {
     "slug": "pinjaman-online",
     "title": "Analisis Sentimen Pinjaman Online",
-    "desc": "Aspect-based sentiment analysis on online lending app reviews using LDA and Fine-Tuned IndoBERT.",
-    "desc_id": "Analisis sentimen berbasis aspek pada ulasan aplikasi pinjaman online menggunakan LDA dan Fine-Tuned IndoBERT.",
-    "desc_zh": "使用LDA和微调IndoBERT对在线贷款应用评论进行基于方面的情感分析。",
-    "desc_ja": "LDAとファインチューニングされたIndoBERTを使用した、オンライン融資アプリのレビューに対するアスペクトベースの感情分析。",
-    "desc_ko": "LDA 및 미세 조정된 IndoBERT를 사용한 온라인 대출 앱 리뷰에 대한 속성 기반 감성 분석.",
-    "overview": "A data science project analyzing user reviews of online lending apps to automatically extract aspects and sentiments using topic modeling (LDA) and NLP (IndoBERT). Helped companies identify key areas for service improvement based on top customer complaints.",
-    "overview_id": "Proyek data science yang menganalisis ulasan pengguna aplikasi pinjaman online untuk mengekstrak aspek dan sentimen secara otomatis menggunakan pemodelan topik (LDA) dan NLP (IndoBERT). Membantu perusahaan mengidentifikasi area utama perbaikan layanan berdasarkan keluhan terbanyak pelanggan.",
-    "overview_zh": "一个数据科学项目，分析在线贷款应用的用户评论，使用主题建模（LDA）和NLP（IndoBERT）自动提取方面和情感。帮助公司根据客户最多的投诉确定服务改进的关键领域。",
-    "overview_ja": "トピックモデリング（LDA）とNLP（IndoBERT）を使用して、オンライン融資アプリのユーザーレビューを分析し、アスペクトと感情を自動的に抽出するデータサイエンスプロジェクト。",
-    "overview_ko": "토픽 모델링(LDA) 및 NLP(IndoBERT)를 사용하여 온라인 대출 앱의 사용자 리뷰를 분석하여 속성과 감성을 자동으로 추출하는 데이터 과학 프로젝트입니다.",
-    "role": "Data Scientist",
-    "role_id": "Data Scientist",
-    "role_zh": "数据科学家",
-    "role_ja": "データサイエンティスト",
-    "role_ko": "데이터 과학자",
+    "desc": "Aspect-based sentiment classification on Indonesian lending app reviews combining LDA topic modeling with fine-tuned IndoBERT.",
+    "desc_id": "Klasifikasi sentimen berbasis aspek pada ulasan aplikasi pinjaman online berbahasa Indonesia menggunakan pemodelan topik LDA dan fine-tuned IndoBERT.",
+    "desc_zh": "结合 LDA 主题建模与微调 IndoBERT 的印尼在线借贷应用评论方面级情感分类研究。",
+    "desc_ja": "LDA トピックモデルとファインチューニング済み IndoBERT を組み合わせた融資アプリレビューのアスペクト感情分析。",
+    "desc_ko": "LDA 토픽 모델링과 파인튜닝된 IndoBERT를 결합한 인도네시아 온라인 대출 앱 리뷰의 속성 기반 감성 분석.",
+    "overview": "NLP pipeline analyzing thousands of Google Play reviews for Indonesian peer-to-peer lending apps. Used Latent Dirichlet Allocation (LDA) to cluster recurring complaint aspects (interest, billing, verification) and fine-tuned IndoBERT to score sentiment polarity per aspect.",
+    "overview_id": "Pipeline NLP yang mengolah ribuan ulasan Google Play pada aplikasi pinjaman online di Indonesia. Menggunakan Latent Dirichlet Allocation (LDA) untuk mengelompokkan aspek keluhan utama (bunga, penagihan, verifikasi) serta melakukan fine-tuning IndoBERT untuk mengklasifikasikan polaritas sentimen di tiap aspek.",
+    "overview_zh": "针对印尼在线借贷应用数千条 Google Play 评论构建的 NLP 分析流程：通过 LDA 提取高频投诉维度（利率、催收、审核），并微调 IndoBERT 计算各维度的情感极性。",
+    "overview_ja": "インドネシアのオンライン融資アプリに関する数千件の Google Play レビューを対象とした NLP パイプライン。LDA で主要な不満トピック（金利・督促・審査）を抽出し、ファインチューニングした IndoBERT でトピック別の感情極性を分類しました。",
+    "overview_ko": "인도네시아 온라인 대출 앱의 Google Play 리뷰 수천 건을 분석한 NLP 파이프라인입니다. LDA로 주요 불만 속성(금리, 추심, 인증)을 군집화하고 IndoBERT를 파인튜닝해 속성별 감성 극성을 분류했습니다.",
+    "role": "ML / NLP Researcher",
+    "role_id": "ML / NLP Researcher",
+    "role_zh": "NLP 研究与开发",
+    "role_ja": "NLP・機械学習開発",
+    "role_ko": "ML / NLP 연구",
     "tags": [
       "Python",
-      "NLP",
-      "Machine Learning"
+      "IndoBERT",
+      "LDA"
     ],
     "gallery": [],
     "githubUrl": "https://github.com/raihanardiansah/pinjaman_online"
@@ -705,106 +661,121 @@ export const projects = [
 ];
 
 export const currentlyLearning = [
-  "Testing & CI/CD",
-  "Cloud Deployment",
-  "Machine Learning & AI",
-  "Cybersecurity & Pentesting"
+  "On-Device Model Quantization (TFLite)",
+  "Automated Testing & CI/CD",
+  "Linux & Container Deployment"
 ];
 
 export const certificates = [
   {
-    "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTtK61S298GAxItQkZgu6VPydK-EFmgOZ53gpKiDqrM1wb6yQCK6Nm4_Ld&s=10.svg",
-    "title": "MTCNA 2022",
-    "title_id": "MTCNA 2022",
-    "title_zh": "MTCNA 2022",
-    "title_ja": "MTCNA 2022",
-    "title_ko": "MTCNA 2022",
-    "issuer": "MikroTik Academy",
-    "date": "2022",
-    "credentialUrl": ""
-  },
-  {
-    "icon": "https://pbs.twimg.com/profile_images/1411925480911953927/HtzC6UuZ_400x400.jpg",
-    "title": "Laboratory Assistant",
-    "title_id": "Asisten Praktikum",
-    "title_zh": "实验助教",
-    "title_ja": "実習アシスタント",
-    "title_ko": "실습 조교",
-    "issuer": "AMIKOM University Yogyakarta",
-    "date": "2025 — 2026",
+    "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThDs8DOyzQ8Z1wUK523o9R-b9F4IIeHTvc2W_e_XPjA6HtCVYXzmOKv2gW&s=10",
+    "title": "GEMASI 2026: Business & Digital Fintech, 3rd Place",
+    "title_id": "GEMASI 2026: Bisnis & Digital Fintech, Juara 3",
+    "title_zh": "GEMASI 2026: 商业与数字金融科技 第三名",
+    "title_ja": "GEMASI 2026: ビジネス・デジタルフィンテック部門 第3位",
+    "title_ko": "GEMASI 2026: 비즈니스 및 디지털 핀테크 부문 3위",
+    "issuer": "GEMASI, AMIKOM University Yogyakarta",
+    "issuer_id": "GEMASI, Universitas AMIKOM Yogyakarta",
+    "issuer_zh": "日惹 AMIKOM 大学 GEMASI",
+    "issuer_ja": "アミコム大学ジョグジャカルタ校 GEMASI",
+    "issuer_ko": "아미콤 대학교 욕야카르타 GEMASI",
+    "date": "2026",
     "credentialUrl": ""
   },
   {
     "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThDs8DOyzQ8Z1wUK523o9R-b9F4IIeHTvc2W_e_XPjA6HtCVYXzmOKv2gW&s=10",
-    "title": "GEMASI 2025 — UI/UX, 2nd Place",
-    "title_id": "GEMASI 2025 — UI/UX, Juara 2",
-    "title_zh": "GEMASI 2025 — UI/UX，第二名",
-    "title_ja": "GEMASI 2025 — UI/UX、第2位",
-    "title_ko": "GEMASI 2025 — UI/UX, 2위",
-    "issuer": "GEMASI",
+    "title": "GEMASI 2025: UI/UX Design Competition, 2nd Place",
+    "title_id": "GEMASI 2025: Kompetisi Desain UI/UX, Juara 2",
+    "title_zh": "GEMASI 2025: UI/UX 设计竞赛 第二名",
+    "title_ja": "GEMASI 2025: UI/UX デザイン部門 第2位",
+    "title_ko": "GEMASI 2025: UI/UX 디자인 부문 2위",
+    "issuer": "GEMASI, AMIKOM University Yogyakarta",
+    "issuer_id": "GEMASI, Universitas AMIKOM Yogyakarta",
+    "issuer_zh": "日惹 AMIKOM 大学 GEMASI",
+    "issuer_ja": "アミコム大学ジョグジャカルタ校 GEMASI",
+    "issuer_ko": "아미콤 대학교 욕야카르타 GEMASI",
     "date": "2025",
     "credentialUrl": ""
   },
   {
-    "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThDs8DOyzQ8Z1wUK523o9R-b9F4IIeHTvc2W_e_XPjA6HtCVYXzmOKv2gW&s=10",
-    "title": "GEMASI 2026 — Business & Digital Fintech, 3rd Place",
-    "title_id": "GEMASI 2026 — Bisnis & Digital Fintech, Juara 3",
-    "title_zh": "GEMASI 2026 — 商业与数字金融科技，第三名",
-    "title_ja": "GEMASI 2026 — ビジネス＆デジタルフィンテック、第3位",
-    "title_ko": "GEMASI 2026 — 비즈니스 및 디지털 핀테크, 3위",
-    "issuer": "GEMASI",
-    "date": "2026",
+    "icon": "https://pbs.twimg.com/profile_images/1411925480911953927/HtzC6UuZ_400x400.jpg",
+    "title": "Laboratory Assistant Certificate (3 Semesters)",
+    "title_id": "Sertifikat Asisten Praktikum (3 Semester)",
+    "title_zh": "实验助教聘书（3 学期）",
+    "title_ja": "実習アシスタント修了証（3学期）",
+    "title_ko": "실습 조교 수료증 (3학기)",
+    "issuer": "Forum Asisten, AMIKOM University Yogyakarta",
+    "issuer_id": "Forum Asisten, Universitas AMIKOM Yogyakarta",
+    "issuer_zh": "日惹 AMIKOM 大学助教协会",
+    "issuer_ja": "アミコム大学ジョグジャカルタ校 Forum Asisten",
+    "issuer_ko": "아미콤 대학교 욕야카르타 Forum Asisten",
+    "date": "2025 - 2026",
+    "credentialUrl": ""
+  },
+  {
+    "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTtK61S298GAxItQkZgu6VPydK-EFmgOZ53gpKiDqrM1wb6yQCK6Nm4_Ld&s=10.svg",
+    "title": "MikroTik Certified Network Associate (MTCNA)",
+    "title_id": "MikroTik Certified Network Associate (MTCNA)",
+    "title_zh": "MikroTik 认证网络工程师 (MTCNA)",
+    "title_ja": "MikroTik 認定ネットワークアソシエイト (MTCNA)",
+    "title_ko": "MikroTik 공인 네트워크 어소시에이트 (MTCNA)",
+    "issuer": "MikroTik Academy",
+    "issuer_id": "MikroTik Academy",
+    "issuer_zh": "MikroTik Academy",
+    "issuer_ja": "MikroTik Academy",
+    "issuer_ko": "MikroTik Academy",
+    "date": "2022",
     "credentialUrl": ""
   }
 ];
 
 export const blogs = [
   {
-    slug: "ui-ux-gemasi-2025-case-study",
-    title: "Behind the Scenes: 2nd Place UI/UX Design at GEMASI 2025",
-    title_id: "Di Balik Layar: Desain UI/UX Juara 2 GEMASI 2025",
-    excerpt: "A deep dive into the research, wireframing, and design process that led to our team winning 2nd place at the GEMASI 2025 UI/UX Competition.",
-    excerpt_id: "Pembahasan mendalam tentang proses riset, wireframing, dan desain yang membawa tim kami meraih Juara 2 di Lomba UI/UX GEMASI 2025.",
-    content: "<p>Participating in the GEMASI 2025 UI/UX Competition was a challenging yet rewarding experience. Our goal was to create an application that wasn't just visually appealing, but also deeply solved user problems.</p><h2>The Core Problem</h2><p>Many users struggle with managing their digital finances because existing apps are either too complex or lack personalization. We realized that a simple, intuitive dashboard could bridge this gap.</p><h2>The Design Process</h2><p>We adopted a user-centric approach:</p><ul><li><strong>Wireframing:</strong> We sketched multiple layouts to find the quickest path for users to check their balance.</li><li><strong>Prototyping:</strong> We used Figma to build high-fidelity prototypes and tested them with real users.</li><li><strong>Iteration:</strong> Based on feedback, we increased the contrast of primary buttons and simplified the navigation bar.</li></ul><p>Winning 2nd place taught me that design isn't just about making things look pretty—it's about making things work seamlessly for the end-user.</p>",
-    content_id: "<p>Berpartisipasi dalam Lomba UI/UX GEMASI 2025 adalah pengalaman yang menantang sekaligus memuaskan. Tujuan kami adalah menciptakan aplikasi yang tidak hanya menarik secara visual, tetapi juga benar-benar memecahkan masalah pengguna.</p><h2>Masalah Utama</h2><p>Banyak pengguna kesulitan mengatur keuangan digital mereka karena aplikasi yang ada terlalu rumit atau kurang personal. Kami menyadari bahwa dasbor yang sederhana dan intuitif dapat menjembatani kesenjangan ini.</p><h2>Proses Desain</h2><p>Kami menerapkan pendekatan yang berpusat pada pengguna (user-centric):</p><ul><li><strong>Wireframing:</strong> Kami membuat beberapa sketsa tata letak untuk menemukan jalur tercepat bagi pengguna untuk mengecek saldo.</li><li><strong>Prototyping:</strong> Kami menggunakan Figma untuk membuat prototipe interaktif dan mengujinya ke pengguna langsung.</li><li><strong>Iterasi:</strong> Berdasarkan masukan, kami meningkatkan kontras tombol utama dan menyederhanakan menu navigasi.</li></ul><p>Meraih Juara 2 mengajarkan saya bahwa desain bukan hanya soal membuat sesuatu terlihat cantik—tetapi tentang membuat sesuatu berfungsi dengan lancar bagi pengguna akhir.</p>",
-    date: "2025-10-15",
-    tags: ["UI/UX", "Case Study", "Design"],
-    draft: false
-  },
-  {
-    slug: "transitioning-react-to-nextjs",
-    title: "Transitioning from React to Next.js: What Changed?",
-    title_id: "Transisi dari React ke Next.js: Apa Saja yang Berubah?",
-    excerpt: "My experience moving from traditional Create React App to Next.js, and why Server-Side Rendering (SSR) is a game changer for performance.",
-    excerpt_id: "Pengalaman saya beralih dari Create React App tradisional ke Next.js, dan mengapa Server-Side Rendering (SSR) sangat mengubah performa web.",
-    content: "<p>After building several projects with standard React (using Vite or CRA), I finally decided to dive into <strong>Next.js</strong>. The transition was eye-opening.</p><h2>Why Next.js?</h2><p>The primary reason was SEO and initial load performance. With traditional React, the browser downloads a large JavaScript bundle before rendering anything. Next.js solves this with <em>Server-Side Rendering (SSR)</em> and <em>Static Site Generation (SSG)</em>, delivering pre-rendered HTML instantly.</p><h2>Key Differences I Noticed</h2><ol><li><strong>Routing:</strong> No more <code>react-router-dom</code>. The file-system based routing in the App Router is incredibly intuitive.</li><li><strong>Data Fetching:</strong> Using async/await directly in React Server Components feels like magic compared to the old <code>useEffect</code> pattern.</li><li><strong>Image Optimization:</strong> The built-in <code>&lt;Image&gt;</code> component automatically optimizes and lazy-loads images, which drastically improved my Lighthouse scores.</li></ol><p>If you're still on the fence about Next.js, I highly recommend giving it a try. The learning curve is worth the performance benefits!</p>",
-    content_id: "<p>Setelah membangun beberapa proyek dengan React standar (menggunakan Vite atau CRA), saya akhirnya memutuskan untuk terjun ke <strong>Next.js</strong>. Transisi ini sangat membuka wawasan.</p><h2>Mengapa Next.js?</h2><p>Alasan utamanya adalah SEO dan performa pemuatan awal (initial load). Dengan React tradisional, browser harus mengunduh bundle JavaScript yang besar sebelum merender apapun. Next.js mengatasi ini dengan <em>Server-Side Rendering (SSR)</em> dan <em>Static Site Generation (SSG)</em>, mengirimkan HTML yang sudah dirender secara instan.</p><h2>Perbedaan Utama yang Saya Rasakan</h2><ol><li><strong>Routing:</strong> Tidak perlu lagi <code>react-router-dom</code>. Routing berbasis file-system di App Router sangat intuitif.</li><li><strong>Pengambilan Data (Data Fetching):</strong> Menggunakan async/await secara langsung di dalam React Server Components terasa seperti sihir dibandingkan dengan pola <code>useEffect</code> yang lama.</li><li><strong>Optimasi Gambar:</strong> Komponen <code>&lt;Image&gt;</code> bawaan secara otomatis mengoptimalkan dan melakukan lazy-load pada gambar, yang secara drastis meningkatkan skor Lighthouse saya.</li></ol><p>Jika Anda masih ragu untuk mencoba Next.js, saya sangat menyarankan Anda untuk mencobanya. Kurva pembelajarannya sangat sepadan dengan manfaat performa yang didapat!</p>",
-    date: "2026-02-20",
-    tags: ["React", "Next.js", "Web Development"],
+    slug: "lessons-from-being-a-lab-assistant",
+    title: "Notes from Three Semesters Teaching Data Structures Labs",
+    title_id: "Catatan Tiga Semester Membimbing Praktikum Struktur Data",
+    excerpt: "What live debugging dozens of student machines in regular and international classes taught me about reading unfamiliar code quickly.",
+    excerpt_id: "Pelajaran dari mendampingi debugging puluhan mahasiswa di kelas reguler dan internasional: cara membaca kode asing dengan cepat tanpa langsung mengambil alih keyboard.",
+    content: "<p>Over three semesters as a Laboratory Assistant at AMIKOM University Yogyakarta, I assisted weekly coding labs for Data Structures, Structured Programming, and Programming Language 2. Some weeks were regular Indonesian classes; others were international classes taught in English. On paper, the job sounds simple: stand by the lab, answer questions, and grade weekly submissions. In practice, those three semesters sharpened my own engineering habits far more than I expected.</p><h2>Reading Unfamiliar Code Under Time Pressure</h2><p>A typical lab session runs for about two hours with thirty to forty students in the room. Once the assignment moves past syntax basics into linked lists, stacks, or nested loops, hands start going up almost at the same time. One student has a segmentation fault, another gets an infinite loop, and someone else swears their output was right five minutes ago.</p><p>You do not have ten minutes to read someone's file from line one. Very quickly, I stopped reading top to bottom and started tracing backwards from the symptom. First, look at the actual output or compiler error. Second, jump straight to the function that mutates that variable. Third, check loop boundaries and null pointers before questioning the algorithm itself. Nine times out of ten, the bug lives in an off-by-one condition, an uninitialized variable, or a pointer reassigned in the wrong order.</p><pre><code class=\"language-cpp\">// Common linked-list bug during lab sessions\n// Reassigning head before saving the next node loses the rest of the list\nNode* temp = head;\nhead = head-&gt;next;\ndelete temp;</code></pre><p>That habit carried straight into my own freelance and campus projects. Whenever I open an unfamiliar Laravel controller or a messy React component today, my instinct is the same: find where state changes, trace the inputs, and ignore everything else until the data flow is clear.</p><h2>Resisting the Urge to Take Over the Keyboard</h2><p>In my first semester, I made the classic mistake of leaning over a student's desk, grabbing their keyboard, fixing the missing semicolon or pointer check in ten seconds, and moving on to the next hand. It felt efficient because the queue moved fast. By the midterm practical exam, though, the same students were stuck on the exact same mistakes.</p><p>After that, I forced myself to keep my hands off the keyboard. Instead of pointing directly at line 42, I started asking small questions: <em>\"What value do you expect this index to hold on the last iteration?\"</em> or <em>\"Print the node address before and after the swap so we can see what actually happened.\"</em> It takes an extra two minutes per student, and occasionally the room gets noisy while people wait, but you can literally see the moment a concept clicks. Once a student learns how to inspect their own variables, they stop needing someone to rescue them every ten minutes.</p><h2>Explaining Memory and Logic in Two Languages</h2><p>Assisting international classes added a different kind of challenge. In Indonesian, it is easy to lean on casual analogies when explaining pointers, recursion, or pass-by-reference. When I had to explain the same concepts in English, vague analogies stopped working. If my explanation was muddy, the confusion showed up immediately on students' faces.</p><p>The best fix turned out to be the simplest one: draw the state on the whiteboard or a piece of scratch paper. Boxes for variables, arrows for pointers, and a small table tracking each iteration of a loop. No fancy terminology, just concrete state transitions. Even in Indonesian classes, once I started sketching state tables instead of talking in circles, questions dropped noticeably.</p><h2>What Stayed With Me</h2><p>Teaching beginners is a humbling mirror. Every time I could not explain why a hash table or binary search behaved a certain way in plain words, it meant my own mental model still had gaps. Three semesters in the lab did not just teach me how to grade assignments. It taught me how to read other people's code calmly, ask better debugging questions, and write code that the next person can understand without guessing.</p>",
+    content_id: "<p>Selama tiga semester menjadi Asisten Praktikum di Universitas AMIKOM Yogyakarta, saya mendampingi sesi praktikum mingguan untuk mata kuliah Struktur Data, Pemrograman Terstruktur, dan Bahasa Pemrograman 2. Jadwalnya bergantian antara kelas reguler berbahasa Indonesia dan kelas internasional berbahasa Inggris. Di atas kertas, tugasnya terlihat sederhana: hadir di lab, membantu mahasiswa yang kesulitan, lalu menilai tugas mingguan. Kenyataannya, tiga semester itu justru banyak mengubah cara saya sendiri bekerja sebagai developer.</p><h2>Membaca Kode Orang Lain di Bawah Tekanan Waktu</h2><p>Satu sesi praktikum biasanya berlangsung sekitar dua jam dengan tiga puluh sampai empat puluh mahasiswa di ruangan. Begitu materi masuk ke pointer, linked list, stack, atau perulangan bersarang, tangan yang terangkat bisa muncul hampir bersamaan. Di baris depan ada yang kena segmentation fault, di tengah ada infinite loop, sementara di belakang ada yang merasa kodenya baru saja jalan lima menit lalu lalu tiba-tiba error.</p><p>Dalam situasi seperti itu, tidak ada waktu untuk membaca file dari baris pertama sampai terakhir. Saya terbiasa melacak mundur dari gejala yang muncul. Pertama, lihat pesan error atau keluaran yang salah. Kedua, langsung lompat ke bagian kode yang mengubah nilai variabel terkait. Ketiga, periksa batas perulangan dan kondisi null sebelum meragukan algoritmanya secara keseluruhan. Hampir sembilan dari sepuluh kasus, sumber masalahnya ada pada kondisi off-by-one, variabel yang belum diinisialisasi, atau urutan pemindahan pointer yang terbalik.</p><pre><code class=\"language-cpp\">// Pola bug linked-list yang paling sering muncul di lab\n// Simpan pointer lama dulu sebelum memindahkan head agar memori tidak hilang\nNode* temp = head;\nhead = head-&gt;next;\ndelete temp;</code></pre><p>Kebiasaan ini terbawa terus sampai ke proyek nyata. Setiap kali saya harus membongkar controller Laravel lama atau komponen React yang rumit, refleks pertama saya tetap sama: cari di mana state berubah, telusuri input yang masuk, dan abaikan dulu bagian lain sampai alur datanya jelas.</p><h2>Menahan Diri untuk Tidak Mengambil Alih Keyboard</h2><p>Pada semester pertama, saya sering melakukan kesalahan klasik: mencondongkan badan ke meja mahasiswa, mengambil alih keyboard, memperbaiki bug dalam sepuluh detik, lalu pindah ke mahasiswa berikutnya. Terlihat cepat karena antrean pertanyaan cepat habis. Namun saat ujian praktikum tengah semester, mahasiswa yang sama kembali mentok di pola kesalahan yang persis sama.</p><p>Sejak itu saya membiasakan tangan tetap lepas dari keyboard mereka. Alih-alih langsung menunjuk baris 42 dan menyuruh mengganti kodenya, saya mulai memancing dengan pertanyaan kecil: <em>\"Menurutmu nilai indeks ini berapa di iterasi terakhir?\"</em> atau <em>\"Coba print isi variabel ini sebelum dan sesudah pertukaran biar kelihatan apa yang sebenarnya terjadi.\"</em> Memang butuh tambahan satu sampai dua menit per orang, tapi momen ketika mahasiswa menemukan sendiri kesalahannya jauh lebih membekas. Begitu mereka terbiasa mengecek state sendiri, minggu berikutnya mereka jauh lebih mandiri.</p><h2>Menjelaskan Konsep Memori dalam Dua Bahasa</h2><p>Mendampingi kelas internasional memberi tantangan yang berbeda. Di kelas reguler, kadang kita mudah memakai analogi santai saat menjelaskan pointer, rekursi, atau pass-by-reference. Begitu harus menjelaskan hal yang sama dalam Bahasa Inggris, analogi yang kabur langsung terasa tidak efektif. Kalau penjelasan saya melingkar-lingkar, kebingungan mahasiswa langsung terlihat.</p><p>Cara yang paling ampuh ternyata justru yang paling sederhana: gambar kondisi memorinya di papan tulis atau kertas coretan. Kotak untuk variabel, panah untuk pointer, dan tabel kecil berisi nilai tiap iterasi loop. Tanpa istilah yang bertele-tele, hanya perubahan state langkah demi langkah. Cara ini akhirnya saya pakai juga di kelas reguler, dan hasilnya pertanyaan berulang jauh berkurang.</p><h2>Pelajaran yang Paling Terbawa</h2><p>Membimbing pemula sebenarnya seperti cermin. Setiap kali saya kesulitan menjelaskan cara kerja sebuah struktur data dengan bahasa yang sederhana, biasanya itu tanda pemahaman saya sendiri masih ada celah. Tiga semester di laboratorium bukan cuma soal menilai tugas, tapi melatih ketenangan saat membaca kode asing, merumuskan pertanyaan debugging yang tepat, dan menulis kode yang lebih mudah dibaca orang lain.</p>",
+    date: "2026-08-01",
+    tags: ["Teaching", "Data Structures"],
     draft: false
   },
   {
     slug: "stop-following-tech-trends-blindly",
-    title: "Stop Following Tech Trends Blindly: Why User Needs Matter More",
-    title_id: "Berhenti Mengikuti Tren Teknologi Secara Buta: Mengapa Kebutuhan User Lebih Penting",
-    excerpt: "A reflection on the hype-driven development culture and why we should focus on solving actual user problems rather than using the newest frameworks.",
-    excerpt_id: "Sebuah refleksi tentang budaya development yang didorong oleh tren (hype), dan mengapa kita harus fokus menyelesaikan masalah pengguna daripada sekadar menggunakan framework terbaru.",
-    content: "<p>In the fast-paced world of tech, there's always a new framework, a new database, or a new paradigm every few months. It's easy to fall into the trap of <em>Hype-Driven Development (HDD)</em>.</p><h2>The Problem with Hype</h2><p>I've seen projects delayed for months because a team decided to migrate from a perfectly fine monolithic architecture to microservices, simply because it was the \"industry standard\"—even though they only had a few hundred users. We often forget that technology is just a tool.</p><h2>Focusing on the User</h2><p>As I mentioned in my portfolio bio: <strong>I always ensure each feature is built based on clear needs and objectives, not just technology trends.</strong></p><p>Before adopting a new technology, ask yourself:</p><ul><li>Will this make the app faster for the user?</li><li>Will this reduce bugs and improve stability?</li><li>Will this help us ship necessary features quicker?</li></ul><p>If the answer is no, stick to what works. A well-built app in an \"older\" technology is infinitely better than a broken app built with the newest framework.</p>",
-    content_id: "<p>Dunia teknologi bergerak sangat cepat. Selalu ada framework baru, database baru, atau paradigma baru setiap beberapa bulan. Sangat mudah untuk jatuh ke dalam perangkap <em>Hype-Driven Development (HDD)</em>.</p><h2>Masalah dengan Tren (Hype)</h2><p>Saya pernah melihat proyek tertunda berbulan-bulan karena sebuah tim memutuskan untuk bermigrasi dari arsitektur monolitik yang sudah berjalan baik ke microservices, hanya karena itu adalah \"standar industri\"—padahal mereka hanya memiliki beberapa ratus pengguna. Kita sering lupa bahwa teknologi hanyalah alat.</p><h2>Fokus pada Pengguna</h2><p>Seperti yang saya sebutkan di bio portofolio saya: <strong>Saya selalu memastikan setiap fitur dibangun berdasarkan kebutuhan dan tujuan yang jelas, bukan sekadar tren teknologi.</strong></p><p>Sebelum mengadopsi teknologi baru, tanyakan pada diri sendiri:</p><ul><li>Apakah ini akan membuat aplikasi lebih cepat bagi pengguna?</li><li>Apakah ini akan mengurangi bug dan meningkatkan stabilitas?</li><li>Apakah ini akan membantu kita merilis fitur yang dibutuhkan lebih cepat?</li></ul><p>Jika jawabannya tidak, tetap gunakan apa yang sudah terbukti berhasil. Aplikasi yang dibangun dengan baik menggunakan teknologi \"lama\" jauh lebih berharga daripada aplikasi rusak yang dibangun dengan framework terbaru.</p>",
+    title: "Choosing Boring Architecture for Small Real-World Teams",
+    title_id: "Memilih Arsitektur Sederhana untuk Kebutuhan Lapangan",
+    excerpt: "Why a single well-indexed relational database and straightforward deployment outperform over-engineered stacks on campus and community projects.",
+    excerpt_id: "Mengapa satu database relasional yang terindeks rapi dan alur rilis sederhana jauh lebih tahan banting dibanding arsitektur rumit pada proyek sekolah dan komunitas.",
+    content: "<p>If you spend enough time reading engineering threads online, it is easy to believe that every serious web app needs microservices, a message queue, a separate auth server, and three layers of caching. I used to feel that pressure too. Whenever I started a new project, part of my brain wanted to wire up the most impressive architecture diagram I could draw.</p><p>Then you actually ship software for a school, a local cafe, or a neighborhood community organization, and reality resets your priorities fast. There is no dedicated DevOps engineer on call. Hosting budgets are tight, often close to zero. Most users open the app on mid-range Android phones over uneven mobile data. And when something breaks on a Sunday morning during an event, you are the only person fixing it.</p><h2>The Hidden Cost of Moving Parts</h2><p>Every extra service you add is another place where credentials expire, CORS breaks, or cold starts stall a request. On a system serving a few hundred active users, splitting the backend into separate services rarely solves a real performance bottleneck. What it does solve is turning a five-minute bug fix into an hour of checking logs across two dashboards and three environment files.</p><p>When I built <strong>E-Report System</strong> for school complaint handling, keeping the web views, role-based access control, and Gemini AI triage logic inside a single Laravel application meant I could trace a request from form submission to database write in one repository. Similarly, for <strong>Svarga Cafe App</strong>, a straightforward REST API serving the Kotlin Android client kept order syncing predictable for staff who just needed the cashier screen to work during rush hours.</p><h2>What Actually Held Up in Production</h2><ul><li><strong>Let the relational database do the heavy lifting:</strong> Foreign keys, unique constraints, and proper indexes in PostgreSQL or MySQL catch bad data before application code ever has to guess. A well-structured schema is boring, but it prevents the nastiest class of production bugs.</li><li><strong>Keep deployment boring and repeatable:</strong> When a project deploys from a single Git push to Vercel or one clean Linux server, you actually ship fixes instead of postponing them out of fear of breaking the pipeline.</li><li><strong>Respect real network and device limits:</strong> This lesson hit even harder during our current EfficientNet-Lite research for poultry disease detection. Smallholder farmers cannot rely on a fast cloud GPU endpoint in the middle of a coop with weak signal. Trimming model size so inference runs offline on a mid-range smartphone matters far more than any flashy cloud architecture.</li></ul><h2>When Complexity Is Actually Earned</h2><p>Choosing simple tools does not mean ignoring scale or good engineering. It means waiting until a real bottleneck shows up in measurements instead of inventing one on day one. Clean folder boundaries, clear SQL queries, input validation, and readable error logs will take a small team much further than a distributed setup nobody has time to maintain.</p><p>The best compliment a small real-world system can get is not that its architecture looks trendy on paper. It is that six months after launch, people are still using it every week and nobody has had to call you in a panic.</p>",
+    content_id: "<p>Kalau terlalu sering membaca diskusi engineering di internet, rasanya setiap aplikasi web yang serius harus langsung memakai microservices, message queue, server autentikasi terpisah, dan beberapa lapis cache sekaligus. Saya dulu juga sempat terbawa perasaan seperti itu. Setiap mulai proyek baru, ada dorongan ingin merancang diagram arsitektur yang terlihat canggih.</p><p>Pandangan itu langsung berubah begitu kita benar-benar merilis aplikasi untuk sekolah, kafe lokal, atau pengurus komunitas. Di lapangan, tidak ada tim DevOps khusus yang berjaga. Anggaran server biasanya sangat terbatas, bahkan sering kali harus ditekan mendekati nol. Sebagian besar pengguna membuka aplikasi lewat ponsel Android kelas menengah dengan sinyal seluler yang naik turun. Dan kalau ada bug muncul di hari Minggu pagi saat acara sedang berjalan, kita sendiri yang harus menanganinya.</p><h2>Biaya Tersembunyi dari Terlalu Banyak Komponen</h2><p>Setiap layanan tambahan yang kita pisahkan berarti ada satu titik lagi tempat token bisa kedaluwarsa, konfigurasi CORS bermasalah, atau cold start membuat halaman terasa lambat. Pada aplikasi yang dipakai ratusan pengguna aktif, memecah backend menjadi banyak layanan terpisah jarang sekali menyelesaikan masalah performa yang nyata. Yang sering terjadi justru perbaikan bug lima menit berubah jadi satu jam mengecek log di beberapa dashboard sekaligus.</p><p>Saat membangun <strong>E-Report System</strong> untuk pengaduan siswa di sekolah, menyatukan antarmuka, hak akses berbasis peran, dan integrasi klasifikasi Gemini AI dalam satu proyek Laravel membuat alur request mudah dilacak dari form sampai database di satu repositori. Begitu pula saat membuat <strong>Svarga Cafe App</strong>: REST API yang lugas untuk melayani aplikasi Android Kotlin jauh lebih stabil dipakai staf kasir saat jam ramai dibanding lapisan abstraksi yang berlapis-lapis.</p><h2>Pendekatan yang Terbukti Awet di Lapangan</h2><ul><li><strong>Biarkan database relasional bekerja maksimal:</strong> Menjaga foreign key, unique constraint, dan indeks yang tepat di PostgreSQL atau MySQL jauh lebih efektif mencegah data rusak daripada hanya mengandalkan validasi di sisi UI. Skema yang rapi memang tidak terdengar keren, tapi menyelamatkan dari bug produksi yang paling merepotkan.</li><li><strong>Alur deployment yang sederhana dan bisa diulang:</strong> Ketika rilis cukup lewat satu push Git ke Vercel atau satu server Linux yang bersih, kita jadi tidak ragu merilis perbaikan kecil tanpa takut merusak pipeline.</li><li><strong>Menghargai keterbatasan jaringan dan perangkat pengguna:</strong> Prinsip ini terasa makin nyata saat saya terlibat dalam riset deteksi dini penyakit unggas berbasis EfficientNet-Lite. Peternak rakyat di kandang tidak bisa bergantung pada server cloud dengan sinyal kencang. Mengecilkan ukuran model agar bisa berjalan offline langsung di smartphone kelas menengah jauh lebih berdampak daripada arsitektur cloud yang rumit.</li></ul><h2>Kapan Kompleksitas Benar-Benar Dibutuhkan</h2><p>Memilih teknologi yang sederhana bukan berarti asal jadi atau mengabaikan kualitas kode. Artinya kita menunggu sampai bottleneck benar-benar muncul dari data penggunaan, bukan mengarang masalah sejak hari pertama. Struktur folder yang jelas, query SQL yang bersih, validasi input yang ketat, dan pesan error yang mudah dilacak akan membawa tim kecil melangkah jauh lebih jauh.</p><p>Pujian terbaik untuk perangkat lunak lapangan bukanlah diagram arsitekturnya yang terlihat rumit, melainkan enam bulan setelah dirilis orang-orang masih memakainya setiap minggu tanpa harus menelepon kita dalam keadaan panik.</p>",
     date: "2026-05-10",
-    tags: ["Mindset", "Software Engineering"],
+    tags: ["Architecture", "Engineering"],
     draft: false
   },
   {
-    slug: "lessons-from-being-a-lab-assistant",
-    title: "What I Learned from Being a Lab Assistant at AMIKOM",
-    title_id: "Apa Saja yang Saya Pelajari Menjadi Asisten Praktikum di AMIKOM?",
-    excerpt: "Teaching others is the best way to learn. Here are my takeaways from guiding students as a Laboratory Assistant.",
-    excerpt_id: "Mengajar orang lain adalah cara terbaik untuk belajar. Berikut adalah pelajaran yang saya dapatkan selama membimbing mahasiswa sebagai Asisten Praktikum.",
-    content: "<p>Becoming a Laboratory Assistant at AMIKOM University Yogyakarta was one of the most impactful decisions in my academic journey. It wasn't just about getting extra credits; it was a profound learning experience.</p><h2>1. Teaching Solidifies Your Knowledge</h2><p>You never truly understand a concept until you have to explain it to someone else. When students asked me unexpected questions about a piece of code, it forced me to dive deep into the documentation and understand the <em>why</em>, not just the <em>how</em>.</p><h2>2. Empathy in Debugging</h2><p>Seeing beginners struggle with syntax errors reminded me of my early days. It taught me patience and empathy. Instead of just fixing their code, I learned to guide them to find the solution themselves.</p><h2>3. Time Management</h2><p>Balancing my own studies, participating in competitions like GEMASI, and grading lab assignments required strict time management. It forced me to be disciplined and prioritize my tasks effectively.</p><p>If you're a student considering a teaching assistant role, go for it. The soft skills you gain are just as important as the technical ones.</p>",
-    content_id: "<p>Menjadi Asisten Praktikum di Universitas AMIKOM Yogyakarta adalah salah satu keputusan paling berdampak dalam perjalanan akademis saya. Ini bukan hanya tentang mendapatkan nilai ekstra; ini adalah pengalaman belajar yang sangat mendalam.</p><h2>1. Mengajar Memperkuat Pengetahuan</h2><p>Anda tidak akan pernah benar-benar memahami suatu konsep sampai Anda harus menjelaskannya kepada orang lain. Ketika mahasiswa mengajukan pertanyaan tak terduga tentang suatu kode, saya dituntut untuk menggali dokumentasi lebih dalam dan memahami <em>mengapa</em> kode itu bekerja, bukan sekadar <em>bagaimana</em> menulisnya.</p><h2>2. Empati dalam Debugging</h2><p>Melihat pemula berjuang dengan error sintaksis mengingatkan saya pada masa awal saya belajar coding. Hal ini mengajarkan saya kesabaran dan empati. Alih-alih langsung memperbaiki kode mereka, saya belajar untuk membimbing mereka menemukan solusinya sendiri.</p><h2>3. Manajemen Waktu</h2><p>Menyeimbangkan kuliah saya sendiri, mengikuti lomba seperti GEMASI, dan mengoreksi tugas praktikum membutuhkan manajemen waktu yang ketat. Ini memaksa saya untuk disiplin dan memprioritaskan tugas secara efektif.</p><p>Jika Anda seorang mahasiswa yang mempertimbangkan peran asisten dosen/praktikum, ambil saja peluang itu. Soft skill yang Anda dapatkan sama pentingnya dengan skill teknis Anda.</p>",
-    date: "2026-08-01",
-    tags: ["Campus Life", "Soft Skills", "Experience"],
+    slug: "transitioning-react-to-nextjs",
+    title: "Moving Client-Only React Apps to Next.js and Supabase",
+    title_id: "Catatan Migrasi dari SPA React ke Next.js dan Supabase",
+    excerpt: "Practical trade-offs encountered while shipping Manukan One: initial page speed, Row-Level Security in PostgreSQL, and simpler data mutations.",
+    excerpt_id: "Catatan teknis saat membangun Manukan One di produksi: kecepatan muat halaman awal, Row-Level Security di PostgreSQL, dan penyederhanaan alur mutasi data.",
+    content: "<p>For a long time, my default setup for React projects was a client-side SPA with Vite. It starts fast locally, feels clean to organize, and works great for private dashboards where users are already logged in and do not mind a brief spinner. I still use Vite for this exact portfolio site because static content does not need a server runtime.</p><p>When I built <strong>Manukan One</strong> (<code>manukan.web.id</code>) for community member management, digital attendance, and event schedules, the usage pattern was different. Members open links shared in WhatsApp groups on mobile data, check an event schedule or submit an attendance/leave form, and close the tab thirty seconds later. That is where the cracks in a client-only SPA started showing up.</p><h2>Why the Waterfall Hurt on Mobile</h2><p>In a pure client-rendered React app, the browser downloads an empty HTML shell, waits for the JavaScript bundle, hydrates the router, checks auth state, and only then fetches the actual event or member data. On campus Wi-Fi, you barely notice it. On a congested 4G connection, users stare at two or three loading spinners in sequence before seeing a single line of useful text.</p><p>Moving those routes to Next.js Server Components let the server resolve the session and fetch initial records before streaming HTML to the phone. Even when the connection was slow, the screen rendered actual content on the first paint instead of a blank frame.</p><h2>Moving Access Rules Into PostgreSQL With RLS</h2><p>The biggest mental shift came from pairing Next.js with Supabase. Instead of repeating role checks inside every API endpoint and hoping I did not forget one route, I pushed access boundaries straight into PostgreSQL Row-Level Security (RLS) policies. Regular members can read schedules and submit their own leave requests, while admins can update attendance recaps across groups.</p><pre><code class=\"language-sql\">-- Example RLS policy: members can only read or update their own leave requests\ncreate policy \"Members manage own leave requests\"\non public.leave_requests\nfor all\nusing (auth.uid() = member_id)\nwith check (auth.uid() = member_id);</code></pre><p>At first, debugging RLS policies felt strict because a missing policy silently returns zero rows rather than throwing an obvious error. Once you get used to testing queries with the right role context, though, having the database enforce ownership rules gives a lot more peace of mind than scattered <code>if (user.role !== 'admin')</code> checks.</p><h2>Trade-Offs Worth Knowing Before Switching</h2><p>Next.js is not a free lunch. Mixing Server and Client Components forces you to think carefully about where state lives, which props are serializable, and how caching behaves after a mutation. I definitely hit a few moments where stale data refused to refresh until I wired up proper revalidation after form submissions.</p><p>Still, for data-backed web apps with public or semi-public mobile traffic, the combination of Next.js, TypeScript, and Supabase hit a sweet spot. Types flow cleanly from database tables to forms, initial loads feel noticeably snappier on phones, and one developer can ship both schema changes and UI updates in a single afternoon.</p>",
+    content_id: "<p>Cukup lama saya terbiasa memulai setiap proyek React dengan SPA murni berbasis Vite. Dev server-nya cepat, strukturnya rapi, dan sangat nyaman untuk dashboard internal yang penggunaannya berada di balik halaman login. Bahkan situs portofolio ini sendiri tetap saya bangun dengan Vite karena kontennya statis dan tidak butuh server runtime.</p><p>Namun saat membangun <strong>Manukan One</strong> (<code>manukan.web.id</code>) untuk pengelolaan data anggota, presensi digital, dan jadwal kegiatan komunitas, pola pemakaiannya berbeda jauh. Anggota biasanya membuka tautan yang dibagikan lewat grup WhatsApp menggunakan jaringan seluler, mengecek jadwal atau mengisi izin kehadiran, lalu menutup browser tiga puluh detik kemudian. Di skenario seperti inilah kelemahan SPA murni mulai terasa.</p><h2>Masalah Antrean Request di Ponsel</h2><p>Pada aplikasi React yang dirender penuh di sisi klien, browser mengunduh HTML kosong, menunggu bundle JavaScript selesai dimuat, memeriksa status sesi login, barulah mengambil data jadwal atau daftar anggota dari API. Di Wi-Fi cepat, jedanya nyaris tidak terasa. Di jaringan 4G yang padat, pengguna harus melihat dua atau tiga loading spinner bergantian sebelum satu baris informasi muncul.</p><p>Dengan memindahkan halaman utama ke Next.js Server Components, pengecekan sesi dan pengambilan data awal terjadi di server sebelum HTML dikirim ke ponsel. Meskipun koneksi pengguna sedang lambat, isi halaman langsung tampil utuh sejak render pertama tanpa layar kosong berkepanjangan.</p><h2>Menaruh Aturan Hak Akses Langsung di PostgreSQL (RLS)</h2><p>Perubahan pola pikir terbesar justru datang saat memadukan Next.js dengan Supabase. Alih-alih mengulang pengecekan role di setiap route API dan khawatir ada satu endpoint yang terlewat, saya memindahkan aturan akses langsung ke Row-Level Security (RLS) di PostgreSQL. Anggota biasa hanya bisa melihat jadwal dan mengelola pengajuan izinnya sendiri, sedangkan pengurus dapat merekap presensi lintas kelompok.</p><pre><code class=\"language-sql\">-- Contoh policy RLS: anggota hanya bisa mengakses data izin miliknya sendiri\ncreate policy \"Members manage own leave requests\"\non public.leave_requests\nfor all\nusing (auth.uid() = member_id)\nwith check (auth.uid() = member_id);</code></pre><p>Di awal, debugging RLS memang terasa agak ketat karena policy yang keliru sering kali hanya mengembalikan baris kosong tanpa pesan error yang mencolok. Namun begitu terbiasa mengujinya sesuai konteks role, memiliki database yang ikut menjaga kepemilikan data jauh lebih menenangkan dibanding hanya mengandalkan pengecekan <code>if (user.role !== 'admin')</code> yang tersebar di banyak file.</p><h2>Kompromi yang Perlu Dipahami Sebelum Pindah</h2><p>Next.js juga bukan tanpa kompromi. Pembagian antara Server Component dan Client Component memaksa kita lebih disiplin menentukan di mana state disimpan, data apa yang boleh dikirim sebagai props, serta bagaimana cache diperbarui setelah form dikirim. Saya beberapa kali sempat bingung melihat data tidak langsung berubah hanya karena lupa memicu revalidation setelah mutasi.</p><p>Meski begitu, untuk aplikasi berbasis data yang sering dibuka cepat dari ponsel, kombinasi Next.js, TypeScript, dan Supabase terasa sangat pas. Tipe data mengalir rapi dari tabel database sampai ke komponen form, halaman awal terbuka jauh lebih ringan di jaringan seluler, dan satu orang bisa menangani perubahan skema sekaligus tampilan dalam satu alur kerja.</p>",
+    date: "2026-02-20",
+    tags: ["Next.js", "TypeScript", "Supabase"],
+    draft: false
+  },
+  {
+    slug: "building-caffe-personal-finance-and-habits",
+    title: "Building Caffe: Why I Combined Personal Finance and Daily Habits",
+    title_id: "Membangun Caffe: Menggabungkan Catatan Keuangan dan Kebiasaan Harian",
+    excerpt: "How frustration with cluttered finance apps led me to build a calmer personal ledger and habit tracker with Next.js.",
+    excerpt_id: "Bagaimana rasa jenuh terhadap aplikasi keuangan yang terlalu ramai mendorong saya membangun pencatat keuangan dan kebiasaan harian sendiri dengan Next.js.",
+    content: "<p>Like a lot of students, I have downloaded plenty of budgeting apps over the years, used them faithfully for a week, and then quietly stopped opening them. The problem was rarely a missing feature. Most apps already had charts, tags, recurring bills, and export buttons. The real friction was that logging a simple Rp 18,000 lunch felt like doing accounting homework, and checking my spending meant staring at a noisy screen full of widgets I never asked for.</p><p>At the same time, I was using a separate app just to check off daily routines and jot down short notes. Eventually I noticed those two habits were connected: on hectic weeks when my sleep and routines fell apart, my impulsive spending went up too. That observation is what pushed me to build <strong>Caffe</strong> as a personal Next.js web app combining multi-wallet finance tracking with a lightweight daily habit log.</p><h2>Cutting the Home Screen Down to What Matters</h2><p>In my earliest draft of Caffe, I fell into the same trap I disliked in other apps. I packed the top of the dashboard with competing charts and summary cards. It looked busy enough for a portfolio screenshot, but when I actually used it myself every morning, I scrolled right past the charts to check only two things: my total balance across wallets and my recent transactions.</p><p>So I stripped the main screen back. Total assets sit clearly at the top, quick actions for recording income, expenses, or daily check-ins sit right underneath, and deeper breakdowns stay out of the way until I actually want to review the month. Once the clutter was gone, opening the app daily stopped feeling like a chore.</p><h2>Making Daily Input Fast Enough to Stick</h2><p>If logging an expense takes more than a few seconds, I will tell myself I will record it tonight, and by tonight I will have forgotten half of it. Designing Caffe for my own daily use forced a few practical rules:</p><ol><li><strong>Multi-wallet without friction:</strong> Keeping cash, bank accounts, and e-wallets separate matters in Indonesia, so switching wallets defaults to the last used account instead of forcing a dropdown every time.</li><li><strong>Short, familiar categories:</strong> Rather than burying food, coffee, and transport inside forty nested options, the most frequent categories stay one tap away.</li><li><strong>Habits alongside cash flow, not competing with it:</strong> Checking off a routine or writing a one-line note lives in the same workspace, so I only need to open one tab at the end of the day.</li></ol><h2>Small Interface Details That Aged Well</h2><p>Building an app you actually use yourself changes what you care about. Fancy transitions get old on day three; readable typography does not. Aligning currency amounts with tabular numerals made scanning a list of Rp transactions noticeably faster. Supporting calm light and dark themes meant checking my notes late at night did not feel harsh on the eyes.</p><p><strong>Caffe</strong> started as a personal itch, and it taught me a simple engineering habit I still rely on: the fastest way to spot unnecessary UI is to live inside your own app for a month. Everything that slows you down shows up immediately, and removing it almost always makes the product better.</p>",
+    content_id: "<p>Seperti banyak mahasiswa lain, saya sudah berkali-kali mengunduh aplikasi pencatat keuangan, rajin memakainya selama seminggu pertama, lalu pelan-pelan lupa membukanya lagi. Masalahnya hampir tidak pernah karena kurang fitur. Kebanyakan aplikasi sudah punya grafik, kategori berlapis, hingga ekspor laporan. Hambatannya justru terasa sepele tapi fatal: mencatat makan siang Rp 18.000 terasa seperti mengerjakan pembukuan, dan membuka halaman utama langsung disambut layar penuh widget yang sebenarnya jarang dibaca.</p><p>Di waktu yang sama, saya juga memakai aplikasi terpisah untuk mencatat kebiasaan harian dan catatan singkat. Lama-lama saya sadar keduanya saling berkaitan: di minggu yang sibuk saat jam tidur dan rutinitas berantakan, pengeluaran impulsif biasanya ikut naik. Dari situ saya memutuskan membangun <strong>Caffe</strong> sebagai proyek pribadi berbasis Next.js yang menggabungkan pencatatan keuangan multi-dompet dan pelacakan kebiasaan harian dalam satu ruang kerja yang lebih tenang.</p><h2>Memangkas Layar Utama ke Informasi yang Benar-Benar Dipakai</h2><p>Pada versi awal Caffe, saya sendiri sempat jatuh ke kebiasaan yang sama. Bagian atas dashboard saya penuhi berbagai grafik dan kartu ringkasan. Sekilas memang terlihat ramai dan lengkap, tetapi begitu saya pakai sendiri setiap pagi, mata saya selalu langsung melewati semua grafik itu dan hanya mencari dua hal: total saldo di semua dompet serta daftar transaksi terakhir.</p><p>Akhirnya halaman utama saya sederhanakan. Ringkasan total aset ditaruh jelas di atas, tombol aksi cepat untuk mencatat transaksi maupun kebiasaan ditaruh tepat di bawahnya, sementara rincian yang lebih dalam baru muncul ketika memang ingin mengevaluasi bulanan. Begitu elemen yang tidak perlu dibuang, membuka aplikasi setiap hari terasa jauh lebih ringan.</p><h2>Membuat Pencatatan Harian Cukup Cepat agar Konsisten</h2><p>Kalau mencatat satu pengeluaran butuh lebih dari beberapa detik, saya biasanya menundanya sampai malam, lalu lupa sebagian transaksinya. Karena Caffe saya rancang untuk dipakai sendiri setiap hari, ada beberapa keputusan praktis yang langsung terasa manfaatnya:</p><ol><li><strong>Multi-dompet tanpa ribet:</strong> Di Indonesia, memisahkan uang tunai, rekening bank, dan e-wallet itu penting. Karena itu pilihan dompet otomatis mengikuti yang terakhir dipakai agar tidak perlu membuka dropdown berulang kali.</li><li><strong>Kategori harian yang langsung terjangkau:</strong> Alih-alih menyembunyikan makan, kopi, dan transportasi di dalam puluhan sub-kategori, pilihan yang paling sering dipakai selalu tampil paling depan.</li><li><strong>Kebiasaan berdampingan dengan arus kas:</strong> Menandai rutinitas harian atau menulis catatan singkat berada di tempat yang sama, jadi cukup membuka satu aplikasi di akhir hari.</li></ol><h2>Detail Antarmuka Kecil yang Terasa Jangka Panjang</h2><p>Membuat aplikasi yang benar-benar dipakai sendiri mengubah hal apa yang terasa penting. Animasi yang terlalu heboh cepat membosankan di hari ketiga, sedangkan tipografi yang rapi terus terasa nyaman. Menggunakan angka tabular agar nominal rupiah sejajar lurus membuat daftar transaksi jauh lebih cepat dipindai. Dukungan tema gelap yang teduh juga membuat mengecek catatan di malam hari tidak melelahkan mata.</p><p><strong>Caffe</strong> berawal dari kebutuhan pribadi, dan dari proyek ini saya belajar satu hal sederhana: cara paling cepat menemukan bagian UI yang berlebihan adalah dengan memakai aplikasi buatan sendiri selama sebulan penuh. Bagian yang menghambat akan langsung terasa, dan menghapusnya hampir selalu membuat aplikasinya jauh lebih enak dipakai.</p>",
+    date: "2025-10-15",
+    tags: ["Next.js", "UI/UX", "Product Design"],
     draft: false
   }
 ];

@@ -8,39 +8,39 @@ const T = {
     profile: 'Profile',
     experience: 'Experience',
     education: 'Education',
-    certifications: 'Certifications & Awards',
+    certifications: 'Certificates & Honors',
     skills: 'Skills',
     backHome: '← Back to Home',
     printPdf: 'Print / Download PDF',
     categories: {
       'Frontend': 'Frontend',
       'Mobile': 'Mobile',
-      'Backend & Database': 'Backend & Database',
-      'Data Science & AI': 'Data Science & AI',
-      'Tools & Workflow': 'Tools & Workflow',
+      'Backend & Database': 'Backend & Data',
+      'Data Science & AI': 'Data & ML',
+      'Tools & Workflow': 'Tools',
     },
   },
   id: {
     profile: 'Profil',
     experience: 'Pengalaman',
     education: 'Pendidikan',
-    certifications: 'Sertifikasi & Penghargaan',
+    certifications: 'Sertifikat & Penghargaan',
     skills: 'Keahlian',
     backHome: '← Kembali ke Beranda',
     printPdf: 'Cetak / Unduh PDF',
     categories: {
       'Frontend': 'Frontend',
       'Mobile': 'Mobile',
-      'Backend & Database': 'Backend & Database',
-      'Data Science & AI': 'Data Science & AI',
-      'Tools & Workflow': 'Alat & Alur Kerja',
+      'Backend & Database': 'Backend & Data',
+      'Data Science & AI': 'Data & ML',
+      'Tools & Workflow': 'Tools',
     },
   },
   zh: {
     profile: '个人简介',
     experience: '工作经验',
-    education: '教育背景',
-    certifications: '证书与奖项',
+    education: '教育',
+    certifications: '证书与荣誉',
     skills: '技能',
     backHome: '← 返回首页',
     printPdf: '打印 / 下载 PDF',
@@ -48,24 +48,24 @@ const T = {
       'Frontend': '前端',
       'Mobile': '移动端',
       'Backend & Database': '后端与数据库',
-      'Data Science & AI': '数据科学与AI',
-      'Tools & Workflow': '工具与工作流',
+      'Data Science & AI': '数据与 ML',
+      'Tools & Workflow': '开发工具',
     },
   },
   ja: {
     profile: 'プロフィール',
     experience: '職歴',
     education: '学歴',
-    certifications: '資格・受賞歴',
+    certifications: '資格・受賞',
     skills: 'スキル',
     backHome: '← ホームへ戻る',
     printPdf: '印刷 / PDFをダウンロード',
     categories: {
       'Frontend': 'フロントエンド',
       'Mobile': 'モバイル',
-      'Backend & Database': 'バックエンド＆データベース',
-      'Data Science & AI': 'データサイエンス＆AI',
-      'Tools & Workflow': 'ツール＆ワークフロー',
+      'Backend & Database': 'バックエンド・DB',
+      'Data Science & AI': 'データ・ML',
+      'Tools & Workflow': 'ツール',
     },
   },
   ko: {
@@ -79,9 +79,9 @@ const T = {
     categories: {
       'Frontend': '프론트엔드',
       'Mobile': '모바일',
-      'Backend & Database': '백엔드 및 데이터베이스',
-      'Data Science & AI': '데이터 과학 및 AI',
-      'Tools & Workflow': '도구 및 워크플로우',
+      'Backend & Database': '백엔드 및 DB',
+      'Data Science & AI': '데이터 및 ML',
+      'Tools & Workflow': '도구',
     },
   },
 };
@@ -92,7 +92,7 @@ export default function Resume() {
   const L = T[lang] || T.en;
 
   useEffect(() => {
-    document.title = `Resume - ${data.profile.name}`;
+    document.title = `CV | ${data.profile.name}`;
   }, [data.profile.name]);
 
   const handlePrint = () => {
@@ -107,20 +107,22 @@ export default function Resume() {
   return (
     <div className="min-h-screen bg-zinc-100 dark:bg-zinc-900 py-8 print:bg-white print:py-0 text-zinc-900 font-sans">
       <Helmet>
-        <title>Resume - {data.profile.name}</title>
+        <title>CV | {data.profile.name}</title>
       </Helmet>
       
       {/* Action Bar (hidden when printing) */}
-      <div className="max-w-[800px] mx-auto px-5 mb-6 flex justify-between items-center print:hidden">
-        <Link to="/" className="text-sm font-mono text-zinc-500 hover:text-black dark:hover:text-white transition-colors">
+      <div className="max-w-[800px] mx-auto px-5 mb-6 flex justify-between items-center gap-3 print:hidden">
+        <Link to="/" className="text-xs font-mono text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors no-underline">
           {L.backHome}
         </Link>
-        <button 
-          onClick={handlePrint}
-          className="bg-black dark:bg-white text-white dark:text-black px-4 py-2 rounded-lg text-sm font-bold shadow-md hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors cursor-pointer"
-        >
-          {L.printPdf}
-        </button>
+        <div className="flex items-center gap-2">
+          <button 
+            onClick={handlePrint}
+            className="bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 rounded-md text-xs font-mono font-medium shadow-xs hover:bg-zinc-700 dark:hover:bg-zinc-200 transition-colors cursor-pointer border-0"
+          >
+            {L.printPdf}
+          </button>
+        </div>
       </div>
 
       {/* A4 Paper Container */}
@@ -217,7 +219,7 @@ export default function Resume() {
                     <h3 className="font-bold text-zinc-900 text-sm">{getLoc(lang, cert.title, cert.title_id, cert.title_zh, cert.title_ja, cert.title_ko)}</h3>
                     <span className="text-sm font-mono text-zinc-500 shrink-0">{cert.date}</span>
                   </div>
-                  <p className="text-sm text-zinc-600">{cert.issuer}</p>
+                  <p className="text-sm text-zinc-600">{getLoc(lang, cert.issuer, cert.issuer_id, cert.issuer_zh, cert.issuer_ja, cert.issuer_ko) || cert.issuer}</p>
                 </div>
               ))}
             </div>

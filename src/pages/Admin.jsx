@@ -235,12 +235,33 @@ function ProfileSection({ profile, onSave }) {
   const [bioZh, setBioZh] = useState(profile.bio_zh ? profile.bio_zh.join('\n') : '');
   const [bioJa, setBioJa] = useState(profile.bio_ja ? profile.bio_ja.join('\n') : '');
   const [bioKo, setBioKo] = useState(profile.bio_ko ? profile.bio_ko.join('\n') : '');
+  const [focusText, setFocusText] = useState({
+    en: profile.currentFocus || '',
+    id: profile.currentFocus_id || '',
+    zh: profile.currentFocus_zh || '',
+    ja: profile.currentFocus_ja || '',
+    ko: profile.currentFocus_ko || '',
+  });
   const [editLang, setEditLang] = useState('en');
   const langs = ['en', 'id', 'zh', 'ja', 'ko'];
+  const bioValues = { en: bio, id: bioId, zh: bioZh, ja: bioJa, ko: bioKo };
+  const bioSetters = { en: setBio, id: setBioId, zh: setBioZh, ja: setBioJa, ko: setBioKo };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSave({ ...p, bio: bio.split('\n').filter(l => l.trim()), bio_id: bioId.split('\n').filter(l => l.trim()), bio_zh: bioZh.split('\n').filter(l => l.trim()), bio_ja: bioJa.split('\n').filter(l => l.trim()), bio_ko: bioKo.split('\n').filter(l => l.trim()) });
+    onSave({
+      ...p,
+      bio: bio.split('\n').filter(l => l.trim()),
+      bio_id: bioId.split('\n').filter(l => l.trim()),
+      bio_zh: bioZh.split('\n').filter(l => l.trim()),
+      bio_ja: bioJa.split('\n').filter(l => l.trim()),
+      bio_ko: bioKo.split('\n').filter(l => l.trim()),
+      currentFocus: focusText.en.trim(),
+      currentFocus_id: focusText.id.trim(),
+      currentFocus_zh: focusText.zh.trim(),
+      currentFocus_ja: focusText.ja.trim(),
+      currentFocus_ko: focusText.ko.trim(),
+    });
   };
 
   return (
@@ -280,11 +301,23 @@ function ProfileSection({ profile, onSave }) {
             <button type="button" key={l} onClick={()=>setEditLang(l)} className={`px-2 py-1 text-xs font-mono rounded ${editLang === l ? 'bg-black text-white dark:bg-white dark:text-black' : 'bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400'}`}>{l.toUpperCase()}</button>
           ))}
         </div>
-        {editLang === 'en' && <textarea className={`${inputCls} h-32 mb-4`} value={bio} onChange={e=>setBio(e.target.value)} required placeholder="Bio (EN)" />}
-        {editLang === 'id' && <textarea className={`${inputCls} h-32 mb-4`} value={bioId} onChange={e=>setBioId(e.target.value)} placeholder="Bio (ID)" />}
-        {editLang === 'zh' && <textarea className={`${inputCls} h-32 mb-4`} value={bioZh} onChange={e=>setBioZh(e.target.value)} placeholder="Bio (ZH)" />}
-        {editLang === 'ja' && <textarea className={`${inputCls} h-32 mb-4`} value={bioJa} onChange={e=>setBioJa(e.target.value)} placeholder="Bio (JA)" />}
-        {editLang === 'ko' && <textarea className={`${inputCls} h-32 mb-4`} value={bioKo} onChange={e=>setBioKo(e.target.value)} placeholder="Bio (KO)" />}
+        <textarea
+          className={`${inputCls} h-32 mb-4`}
+          value={bioValues[editLang]}
+          onChange={e => bioSetters[editLang](e.target.value)}
+          required={editLang === 'en'}
+          placeholder={`Bio (${editLang.toUpperCase()})`}
+        />
+        <label className={labelCls}>Current Focus (Optional)</label>
+        <textarea
+          className={`${inputCls} h-20`}
+          value={focusText[editLang]}
+          onChange={e => setFocusText(prev => ({ ...prev, [editLang]: e.target.value }))}
+          placeholder={`Leave blank to hide on the home page (${editLang.toUpperCase()})`}
+        />
+        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+          Optional. The callout is hidden on the home page when this field is empty.
+        </p>
       </div>
       <button type="submit" className={btnSaveCls}>Save Profile</button>
     </form>
